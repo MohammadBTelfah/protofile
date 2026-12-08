@@ -1,15 +1,7 @@
-
 "use client";
 
 import { useState, type CSSProperties } from "react";
-import {
-  ArrowUpRight,
-  Box,
-  ExternalLink,
-  X,
-  Globe,
-  Image as ImageIcon,
-} from "lucide-react";
+import { ArrowUpRight, Box, ExternalLink, X, Globe } from "lucide-react";
 
 import { FaGithub } from "react-icons/fa6";
 
@@ -118,18 +110,48 @@ const projects: Project[] = [
       },
     ],
   },
+  {
+    id: 7,
+    icon: "/images/auriq-logo.png",
+    title: "Auriq",
+    shortDescription:
+      "A modern e-commerce platform for fashion and technology products.",
+    description:
+      "Auriq is a modern e-commerce platform designed to provide a premium online shopping experience. The website features a clean and elegant interface, product browsing and filtering, detailed product pages, user authentication, and a responsive design. It combines fashion and technology products in a visually engaging storefront.",
+    link: "https://github.com/MohammadBTelfah/auriq",
+    liveLink: "https://auriq-zeta.vercel.app/",
+    images: [
+      {
+        src: "/images/auriq-home.png",
+        alt: "Auriq homepage with a modern e-commerce design",
+      },
+      {
+        src: "/images/auriq-products.png",
+        alt: "Auriq products page with product filters and grid",
+      },
+      {
+        src: "/images/auriq-item.png",
+        alt: "Auriq product details page",
+      },
+      {
+        src: "/images/auriq-login.png",
+        alt: "Auriq login and authentication page",
+      },
+    ],
+  },
 ];
 
 export default function Projects() {
-  const [selectedProject, setSelectedProject] =
-    useState<Project | null>(null);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
-  const [selectedImage, setSelectedImage] =
-    useState<ProjectImage | null>(null);
+  const closeModal = () => setSelectedProject(null);
 
-  const closeModal = () => {
-    setSelectedProject(null);
-    setSelectedImage(null);
+  const renderProjectIcon = (icon: string) => {
+    if (icon.startsWith("/")) {
+      return <img src={icon} alt="Project logo" className="project-logo" />;
+    }
+
+    return icon;
   };
 
   return (
@@ -159,15 +181,7 @@ export default function Projects() {
               </div>
 
               <div className="project-icon">
-                {project.icon.startsWith("/") ? (
-                  <img
-                    src={project.icon}
-                    alt={`${project.title} logo`}
-                    className="project-card-logo"
-                  />
-                ) : (
-                  project.icon
-                )}
+                {renderProjectIcon(project.icon)}
               </div>
 
               <div className="project-info">
@@ -225,21 +239,11 @@ export default function Projects() {
 
             <div className="project-modal-project">
               <div className="project-modal-icon">
-                {selectedProject.icon.startsWith("/") ? (
-                  <img
-                    src={selectedProject.icon}
-                    alt={`${selectedProject.title} logo`}
-                    className="project-modal-logo"
-                  />
-                ) : (
-                  selectedProject.icon
-                )}
+                {renderProjectIcon(selectedProject.icon)}
               </div>
 
               <div>
-                <h3 id="project-modal-title">
-                  {selectedProject.title}
-                </h3>
+                <h3 id="project-modal-title">{selectedProject.title}</h3>
 
                 <a
                   href={selectedProject.link}
@@ -253,32 +257,21 @@ export default function Projects() {
             </div>
 
             <div className="project-modal-preview">
-              {selectedProject.images &&
-              selectedProject.images.length > 0 ? (
-                <div className="project-modal-gallery">
+              {selectedProject.images && selectedProject.images.length > 0 ? (
+                <div className="project-image-gallery">
                   {selectedProject.images.map((image, index) => (
-                    <button
-                      type="button"
-                      key={image.src}
-                      className="project-gallery-image"
-                      onClick={() => setSelectedImage(image)}
-                      aria-label={`View ${image.alt}`}
-                    >
-                      <img
-                        src={image.src}
-                        alt={image.alt}
-                        loading="lazy"
-                      />
+                    <div className="project-gallery-image" key={image.src}>
+                      <img src={image.src} alt={image.alt} loading="lazy" />
 
-                      <span className="project-gallery-overlay">
-                        <ImageIcon size={22} />
+                      <span className="project-image-number">
+                        {String(index + 1).padStart(2, "0")}
                       </span>
-                    </button>
+                    </div>
                   ))}
                 </div>
               ) : (
                 <div className="project-preview-placeholder">
-                  <span>{selectedProject.icon}</span>
+                  <span>{renderProjectIcon(selectedProject.icon)}</span>
                   <p>{selectedProject.title}</p>
                 </div>
               )}
@@ -314,29 +307,6 @@ export default function Projects() {
               </a>
             </div>
           </div>
-        </div>
-      )}
-
-      {selectedImage && (
-        <div
-          className="project-image-lightbox"
-          onClick={() => setSelectedImage(null)}
-          role="presentation"
-        >
-          <button
-            type="button"
-            className="project-image-lightbox-close"
-            onClick={() => setSelectedImage(null)}
-            aria-label="Close image"
-          >
-            <X size={28} />
-          </button>
-
-          <img
-            src={selectedImage.src}
-            alt={selectedImage.alt}
-            onClick={(event) => event.stopPropagation()}
-          />
         </div>
       )}
     </section>
