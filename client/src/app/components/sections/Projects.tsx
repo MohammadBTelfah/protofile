@@ -1,8 +1,14 @@
+
 "use client";
 
-import { useState, type CSSProperties } from "react";
-import { ArrowUpRight, Box, ExternalLink, X, Globe } from "lucide-react";
-
+import { useEffect, useState, type CSSProperties } from "react";
+import {
+  ArrowUpRight,
+  Box,
+  ExternalLink,
+  X,
+  Globe,
+} from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 
 type ProjectImage = {
@@ -63,7 +69,6 @@ const projects: Project[] = [
     link: "https://github.com/MohammadBTelfah/Majara",
     images: [],
   },
-
   {
     id: 5,
     icon: "/images/qandeel-logo.png",
@@ -72,7 +77,7 @@ const projects: Project[] = [
       "A modern e-commerce store for technology and everyday essentials.",
     description:
       "Qandeel is a modern e-commerce website designed to provide a smooth and enjoyable online shopping experience. The project features a warm, elegant visual identity, responsive layouts for desktop and mobile, product categories, search and sorting functionality, product cards with ratings and stock information, and a clean product browsing experience. The design combines a cozy aesthetic with a practical shopping interface.",
-    link: "https://github.com/MohammadBTelfah/TalafhaStore",
+    link: "https://github.com/MohammadBTelfah/auriq",
     liveLink: "https://qandeel-virid.vercel.app/",
     images: [
       {
@@ -93,7 +98,6 @@ const projects: Project[] = [
       },
     ],
   },
-
   {
     id: 6,
     icon: "/images/raqmu-logo.png",
@@ -163,13 +167,41 @@ const projects: Project[] = [
 ];
 
 export default function Projects() {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [selectedProject, setSelectedProject] =
+    useState<Project | null>(null);
 
   const closeModal = () => setSelectedProject(null);
 
+  useEffect(() => {
+    if (!selectedProject) return;
+
+    const previousOverflow = document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        closeModal();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedProject]);
+
   const renderProjectIcon = (icon: string) => {
     if (icon.startsWith("/")) {
-      return <img src={icon} alt="Project logo" className="project-logo" />;
+      return (
+        <img
+          src={icon}
+          alt=""
+          className="project-logo"
+        />
+      );
     }
 
     return icon;
@@ -211,7 +243,10 @@ export default function Projects() {
               </div>
 
               <div className="project-arrow">
-                <ArrowUpRight size={19} strokeWidth={1.8} />
+                <ArrowUpRight
+                  size={19}
+                  strokeWidth={1.8}
+                />
               </div>
             </button>
           ))}
@@ -224,7 +259,10 @@ export default function Projects() {
           className="projects-github-link"
         >
           Visit GitHub to see More
-          <ExternalLink size={20} strokeWidth={1.8} />
+          <ExternalLink
+            size={20}
+            strokeWidth={1.8}
+          />
         </a>
       </div>
 
@@ -232,11 +270,12 @@ export default function Projects() {
         <div
           className="project-modal-overlay"
           onClick={closeModal}
-          role="presentation"
         >
           <div
             className="project-modal"
-            onClick={(event) => event.stopPropagation()}
+            onClick={(event) =>
+              event.stopPropagation()
+            }
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
@@ -244,9 +283,14 @@ export default function Projects() {
             <div className="project-modal-handle" />
 
             <div className="project-modal-store">
-              <Box size={26} strokeWidth={1.8} />
+              <Box
+                size={26}
+                strokeWidth={1.8}
+              />
 
-              <span>Mohammad Telfah&apos;s Projects</span>
+              <span>
+                Mohammad Telfah&apos;s Projects
+              </span>
 
               <button
                 type="button"
@@ -254,17 +298,24 @@ export default function Projects() {
                 onClick={closeModal}
                 aria-label="Close project details"
               >
-                <X size={28} strokeWidth={1.8} />
+                <X
+                  size={26}
+                  strokeWidth={1.8}
+                />
               </button>
             </div>
 
             <div className="project-modal-project">
               <div className="project-modal-icon">
-                {renderProjectIcon(selectedProject.icon)}
+                {renderProjectIcon(
+                  selectedProject.icon
+                )}
               </div>
 
-              <div>
-                <h3 id="project-modal-title">{selectedProject.title}</h3>
+              <div className="project-modal-project-info">
+                <h3 id="project-modal-title">
+                  {selectedProject.title}
+                </h3>
 
                 <a
                   href={selectedProject.link}
@@ -272,27 +323,45 @@ export default function Projects() {
                   rel="noopener noreferrer"
                   className="project-modal-url"
                 >
-                  github.com/MohammadBTelfah
+                  GitHub repository
                 </a>
               </div>
             </div>
 
             <div className="project-modal-preview">
-              {selectedProject.images && selectedProject.images.length > 0 ? (
+              {selectedProject.images &&
+              selectedProject.images.length > 0 ? (
                 <div className="project-image-gallery">
-                  {selectedProject.images.map((image, index) => (
-                    <div className="project-gallery-image" key={image.src}>
-                      <img src={image.src} alt={image.alt} loading="lazy" />
+                  {selectedProject.images.map(
+                    (image, index) => (
+                      <figure
+                        className="project-gallery-image"
+                        key={image.src}
+                      >
+                        <img
+                          src={image.src}
+                          alt={image.alt}
+                          loading="lazy"
+                        />
 
-                      <span className="project-image-number">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                    </div>
-                  ))}
+                        <figcaption className="project-image-number">
+                          {String(index + 1).padStart(
+                            2,
+                            "0"
+                          )}
+                        </figcaption>
+                      </figure>
+                    )
+                  )}
                 </div>
               ) : (
                 <div className="project-preview-placeholder">
-                  <span>{renderProjectIcon(selectedProject.icon)}</span>
+                  <span>
+                    {renderProjectIcon(
+                      selectedProject.icon
+                    )}
+                  </span>
+
                   <p>{selectedProject.title}</p>
                 </div>
               )}
