@@ -63,16 +63,37 @@ const projects: Project[] = [
     link: "https://github.com/MohammadBTelfah/Majara",
     images: [],
   },
+
   {
     id: 5,
-    icon: "🛍️",
-    title: "Talafha Store",
-    shortDescription: "An e-commerce website.",
+    icon: "/images/qandeel-logo.png",
+    title: "Qandeel",
+    shortDescription:
+      "A modern e-commerce store for technology and everyday essentials.",
     description:
-      "Talafha Store is an e-commerce project focused on creating a modern online shopping experience with products and a clean user interface.",
+      "Qandeel is a modern e-commerce website designed to provide a smooth and enjoyable online shopping experience. The project features a warm, elegant visual identity, responsive layouts for desktop and mobile, product categories, search and sorting functionality, product cards with ratings and stock information, and a clean product browsing experience. The design combines a cozy aesthetic with a practical shopping interface.",
     link: "https://github.com/MohammadBTelfah/TalafhaStore",
-    images: [],
+    liveLink: "https://qandeel-virid.vercel.app/",
+    images: [
+      {
+        src: "/images/qandeel-home.png",
+        alt: "Qandeel homepage with warm colors and featured products",
+      },
+      {
+        src: "/images/qandeel-products.png",
+        alt: "Qandeel products page with categories and product filters",
+      },
+      {
+        src: "/images/qandeel-mobile-home.png",
+        alt: "Qandeel responsive mobile homepage",
+      },
+      {
+        src: "/images/qandeel-mobile-products.png",
+        alt: "Qandeel mobile shopping and product listing page",
+      },
+    ],
   },
+
   {
     id: 6,
     icon: "/images/raqmu-logo.png",
