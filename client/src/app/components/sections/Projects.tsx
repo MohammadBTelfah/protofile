@@ -1,14 +1,7 @@
-
 "use client";
 
 import { useEffect, useState, type CSSProperties } from "react";
-import {
-  ArrowUpRight,
-  Box,
-  ExternalLink,
-  X,
-  Globe,
-} from "lucide-react";
+import { ArrowUpRight, Box, ExternalLink, X, Globe } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 
 type ProjectImage = {
@@ -40,13 +33,38 @@ const projects: Project[] = [
   },
   {
     id: 2,
-    icon: "🏠",
+    icon: "/images/d-logo.png",
     title: "Damanah",
     shortDescription: "AI-powered construction analysis platform.",
     description:
-      "My graduation project. Damanah allows users to upload a house plan, then uses AI to analyze the file and estimate the quantities needed for the house. It can also help users find suitable contractors to work with.",
+      "My graduation project. Damanah allows users to upload a house plan, then uses AI to analyze the file and estimate construction quantities and costs. It also helps users connect with contractors, compare offers, and manage projects, contracts, and construction progress in one place.",
     link: "https://github.com/MohammadBTelfah/Damanah",
-    images: [],
+    images: [
+      {
+        src: "/images/hero.png",
+        alt: "Damanah AI-powered construction analysis platform",
+      },
+      {
+        src: "/images/screen-1.png",
+        alt: "Damanah construction analysis results",
+      },
+      {
+        src: "/images/screen-3.png",
+        alt: "Damanah project management interface",
+      },
+      {
+        src: "/images/screen-4.png",
+        alt: "Damanah construction progress tracking",
+      },
+      {
+        src: "/images/screen-5.png",
+        alt: "Damanah contractor matching interface",
+      },
+      {
+        src: "/images/screen-6.png",
+        alt: "Damanah user profile and settings",
+      }
+    ],
   },
   {
     id: 3,
@@ -167,8 +185,7 @@ const projects: Project[] = [
 ];
 
 export default function Projects() {
-  const [selectedProject, setSelectedProject] =
-    useState<Project | null>(null);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   const closeModal = () => setSelectedProject(null);
 
@@ -195,13 +212,7 @@ export default function Projects() {
 
   const renderProjectIcon = (icon: string) => {
     if (icon.startsWith("/")) {
-      return (
-        <img
-          src={icon}
-          alt=""
-          className="project-logo"
-        />
-      );
+      return <img src={icon} alt="" className="project-logo" />;
     }
 
     return icon;
@@ -243,10 +254,7 @@ export default function Projects() {
               </div>
 
               <div className="project-arrow">
-                <ArrowUpRight
-                  size={19}
-                  strokeWidth={1.8}
-                />
+                <ArrowUpRight size={19} strokeWidth={1.8} />
               </div>
             </button>
           ))}
@@ -259,23 +267,15 @@ export default function Projects() {
           className="projects-github-link"
         >
           Visit GitHub to see More
-          <ExternalLink
-            size={20}
-            strokeWidth={1.8}
-          />
+          <ExternalLink size={20} strokeWidth={1.8} />
         </a>
       </div>
 
       {selectedProject && (
-        <div
-          className="project-modal-overlay"
-          onClick={closeModal}
-        >
+        <div className="project-modal-overlay" onClick={closeModal}>
           <div
             className="project-modal"
-            onClick={(event) =>
-              event.stopPropagation()
-            }
+            onClick={(event) => event.stopPropagation()}
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
@@ -283,14 +283,9 @@ export default function Projects() {
             <div className="project-modal-handle" />
 
             <div className="project-modal-store">
-              <Box
-                size={26}
-                strokeWidth={1.8}
-              />
+              <Box size={26} strokeWidth={1.8} />
 
-              <span>
-                Mohammad Telfah&apos;s Projects
-              </span>
+              <span>Mohammad Telfah&apos;s Projects</span>
 
               <button
                 type="button"
@@ -298,24 +293,17 @@ export default function Projects() {
                 onClick={closeModal}
                 aria-label="Close project details"
               >
-                <X
-                  size={26}
-                  strokeWidth={1.8}
-                />
+                <X size={26} strokeWidth={1.8} />
               </button>
             </div>
 
             <div className="project-modal-project">
               <div className="project-modal-icon">
-                {renderProjectIcon(
-                  selectedProject.icon
-                )}
+                {renderProjectIcon(selectedProject.icon)}
               </div>
 
               <div className="project-modal-project-info">
-                <h3 id="project-modal-title">
-                  {selectedProject.title}
-                </h3>
+                <h3 id="project-modal-title">{selectedProject.title}</h3>
 
                 <a
                   href={selectedProject.link}
@@ -329,38 +317,21 @@ export default function Projects() {
             </div>
 
             <div className="project-modal-preview">
-              {selectedProject.images &&
-              selectedProject.images.length > 0 ? (
+              {selectedProject.images && selectedProject.images.length > 0 ? (
                 <div className="project-image-gallery">
-                  {selectedProject.images.map(
-                    (image, index) => (
-                      <figure
-                        className="project-gallery-image"
-                        key={image.src}
-                      >
-                        <img
-                          src={image.src}
-                          alt={image.alt}
-                          loading="lazy"
-                        />
+                  {selectedProject.images.map((image, index) => (
+                    <figure className="project-gallery-image" key={image.src}>
+                      <img src={image.src} alt={image.alt} loading="lazy" />
 
-                        <figcaption className="project-image-number">
-                          {String(index + 1).padStart(
-                            2,
-                            "0"
-                          )}
-                        </figcaption>
-                      </figure>
-                    )
-                  )}
+                      <figcaption className="project-image-number">
+                        {String(index + 1).padStart(2, "0")}
+                      </figcaption>
+                    </figure>
+                  ))}
                 </div>
               ) : (
                 <div className="project-preview-placeholder">
-                  <span>
-                    {renderProjectIcon(
-                      selectedProject.icon
-                    )}
-                  </span>
+                  <span>{renderProjectIcon(selectedProject.icon)}</span>
 
                   <p>{selectedProject.title}</p>
                 </div>
