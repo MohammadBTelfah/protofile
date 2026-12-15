@@ -9,6 +9,8 @@ import {
 import LiveClock from "../ui/LiveClock";
 import SpotifyPlayer from "../ui/SpotifyPlayer";
 import { dictionaries, homePath, type Locale } from "../../lib/i18n";
+import { CV_URL } from "../../lib/cv";
+import { FileText } from "lucide-react";
 
 const socials = [
   {
@@ -51,15 +53,22 @@ export default function Header({ locale }: { locale: Locale }) {
       </a>
 
       <div className="header-right">
-        <a
-          href={homePath[otherLocale]}
-          className="lang-switch"
-          lang={otherLocale}
-          hrefLang={otherLocale}
-          aria-label={t.switchAria}
-        >
-          {t.switchLabel}
-        </a>
+        <div className="header-actions">
+          <a href={CV_URL} download className="cv-link" aria-label={t.cvAria}>
+            <FileText size={15} strokeWidth={1.5} aria-hidden="true" />
+            <span>{t.cv}</span>
+          </a>
+
+          <a
+            href={homePath[otherLocale]}
+            className="lang-switch"
+            lang={otherLocale}
+            hrefLang={otherLocale}
+            aria-label={t.switchAria}
+          >
+            {t.switchLabel}
+          </a>
+        </div>
 
         <div className="social-links">
           <SpotifyPlayer locale={locale} />
