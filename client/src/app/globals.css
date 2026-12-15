@@ -6517,3 +6517,27 @@ html[data-theme="dark"] .experience-watermark img {
     gap: 12px;
   }
 }
+
+/* Contact form fields: light text, cursor and focus ring on the dark field */
+html[data-theme="dark"] :is(.contact-field input, .contact-field textarea) {
+  color: #f4f4f5;
+  caret-color: #f4f4f5;
+}
+
+html[data-theme="dark"] :is(.contact-field input, .contact-field textarea)::placeholder {
+  color: #71717a;
+}
+
+html[data-theme="dark"] :is(.contact-field input, .contact-field textarea):hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+html[data-theme="dark"] :is(.contact-field input, .contact-field textarea):focus-visible {
+  outline-color: #f4f4f5;
+}
+
+/* Browser autofill paints its own blue background: keep the field dark */
+html[data-theme="dark"] .contact-field input:autofill {
+  -webkit-text-fill-color: #f4f4f5;
+  box-shadow: 0 0 0 1000px #18181b inset;
+}
