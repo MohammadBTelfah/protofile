@@ -4900,3 +4900,344 @@ html[lang="ar"] :is(h1, h2, h3, .about-title, .about-intro, .about-description) 
     font-size: 13px;
   }
 }
+
+/* =========================
+   HEADER CV LINK
+========================= */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cv-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+
+  background: #171717;
+  border-radius: 10px;
+
+  transition: background 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cv-link:hover {
+  background: #2b2b2b;
+}
+
+.cv-link:focus-visible {
+  outline: 2px solid #171717;
+  outline-offset: 2px;
+}
+
+/* =========================
+   RESUME
+========================= */
+
+.resume-section {
+  padding: 120px 24px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.resume-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 80px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.resume-label {
+  display: block;
+  margin-bottom: 20px;
+  color: #737373;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.resume-heading {
+  margin: 0;
+  color: #171717;
+  font-size: clamp(2.3rem, 4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.resume-body {
+  max-width: 440px;
+  margin: 20px 0 0;
+  color: #525252;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.resume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.resume-download,
+.resume-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 20px;
+
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+
+  border-radius: 12px;
+  transition:
+    background 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.resume-download {
+  color: #ffffff;
+  background: #171717;
+}
+
+.resume-download:hover {
+  background: #2b2b2b;
+}
+
+.resume-view {
+  color: #171717;
+  border: 1px solid rgba(23, 23, 23, 0.12);
+}
+
+.resume-view:hover {
+  background: #f4f4f5;
+}
+
+.resume-download:focus-visible,
+.resume-view:focus-visible,
+.resume-stack:focus-visible {
+  outline: 2px solid #171717;
+  outline-offset: 4px;
+}
+
+.resume-meta {
+  display: inline-block;
+  margin-top: 20px;
+  color: #737373;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 13px;
+}
+
+/* The sheet: a page lying slightly crooked on a second page, and it
+   straightens up when hovered. */
+.resume-stack {
+  position: relative;
+  display: block;
+  justify-self: center;
+  width: 100%;
+  max-width: 440px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.resume-sheet-back {
+  position: absolute;
+  inset: 0;
+  background: #f4f4f5;
+  border: 1px solid rgba(23, 23, 23, 0.08);
+  border-radius: 6px;
+  transform: rotate(4deg) translate(10px, 6px);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.resume-sheet {
+  position: relative;
+  padding: 36px 32px 32px;
+
+  background: #ffffff;
+  border: 1px solid rgba(23, 23, 23, 0.08);
+  border-radius: 6px;
+  box-shadow:
+    0 1px 2px rgba(23, 23, 23, 0.04),
+    0 24px 48px -24px rgba(23, 23, 23, 0.18);
+
+  transform: rotate(-2deg);
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Folded top corner */
+.resume-sheet::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  inset-inline-end: -1px;
+  width: 28px;
+  height: 28px;
+  background: linear-gradient(225deg, #ffffff 50%, #ededee 50%);
+  border-start-end-radius: 6px;
+  box-shadow: -1px 1px 0 rgba(23, 23, 23, 0.08);
+}
+
+html[dir="rtl"] .resume-sheet::after {
+  background: linear-gradient(135deg, #ffffff 50%, #ededee 50%);
+  box-shadow: 1px 1px 0 rgba(23, 23, 23, 0.08);
+}
+
+.resume-stack:hover .resume-sheet {
+  transform: rotate(0deg) translateY(-6px);
+  box-shadow:
+    0 1px 2px rgba(23, 23, 23, 0.04),
+    0 32px 64px -24px rgba(23, 23, 23, 0.22);
+}
+
+.resume-stack:hover .resume-sheet-back {
+  transform: rotate(6deg) translate(16px, 8px);
+}
+
+.resume-sheet-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding-bottom: 16px;
+  text-align: center;
+  border-bottom: 1px solid #171717;
+}
+
+.resume-sheet-head strong {
+  color: #171717;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.resume-sheet-head span {
+  color: #171717;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.resume-sheet-head small {
+  color: #737373;
+  font-size: 0.75rem;
+}
+
+.resume-sheet-block {
+  margin-top: 16px;
+}
+
+.resume-sheet-block h3 {
+  margin: 0 0 8px;
+  padding-bottom: 4px;
+  color: #171717;
+  font-size: 0.7rem;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.12);
+}
+
+.resume-sheet-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.resume-sheet-block p {
+  margin: 0;
+  color: #171717;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.resume-sheet-row small {
+  display: block;
+  margin-top: 2px;
+  color: #737373;
+  font-size: 0.72rem;
+}
+
+.resume-sheet-row time {
+  flex-shrink: 0;
+  color: #737373;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.resume-sheet-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resume-sheet-skills li {
+  padding: 2px 8px;
+  color: #525252;
+  font-size: 0.72rem;
+  background: #f4f4f5;
+  border-radius: 4px;
+}
+
+html[lang="ar"] .resume-heading {
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+
+@media (max-width: 860px) {
+  .resume-section {
+    padding: 80px 20px;
+  }
+
+  .resume-content {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+}
+
+@media (max-width: 640px) {
+  .cv-link span {
+    display: none;
+  }
+
+  .cv-link {
+    width: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .resume-sheet {
+    padding: 28px 20px 24px;
+  }
+
+  /* Dates go under the title on narrow sheets */
+  .resume-sheet-row {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resume-sheet,
+  .resume-sheet-back {
+    transition: none;
+  }
+}

@@ -106,7 +106,7 @@ export default function SiteAnimations() {
 
         gsap.utils
           .toArray<HTMLElement>(
-            ".projects-heading h2, .principles-title, .experience-heading, .support-heading h2"
+            ".projects-heading h2, .principles-title, .experience-heading, .resume-heading, .support-heading h2"
           )
           .forEach((heading) => {
             const split = SplitText.create(heading, {
@@ -190,6 +190,27 @@ export default function SiteAnimations() {
           ease: "power3.out",
           clearProps: CLEAR,
           scrollTrigger: { trigger: ".experience-slider-wrapper", start: "top 78%" },
+        });
+
+        // Resume: text fades up, the sheet lands on its stack at an angle.
+        gsap.from(".resume-label, .resume-body, .resume-actions, .resume-meta", {
+          y: 30,
+          opacity: 0,
+          duration: 0.8,
+          ease: "power3.out",
+          stagger: 0.1,
+          clearProps: CLEAR,
+          scrollTrigger: { trigger: ".resume-content", start: "top 78%" },
+        });
+
+        gsap.from(".resume-stack", {
+          y: 80,
+          rotation: -8,
+          opacity: 0,
+          duration: 1.1,
+          ease: "expo.out",
+          clearProps: CLEAR,
+          scrollTrigger: { trigger: ".resume-content", start: "top 78%" },
         });
 
         // Support: label, text and the coffee button.

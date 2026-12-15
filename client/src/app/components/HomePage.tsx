@@ -5,6 +5,7 @@ import Terminal from "./sections/Terminal";
 import Projects from "./sections/Projects";
 import Principles from "./sections/Principles";
 import Experience from "./sections/Experience";
+import Resume from "./sections/Resume";
 import Support from "./sections/Support";
 import Footer from "./layout/Footer";
 import Navbar from "./layout/Navbar";
@@ -24,6 +25,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
         <Projects locale={locale} />
         <Principles locale={locale} />
         <Experience locale={locale} />
+        <Resume locale={locale} />
         <Support locale={locale} />
       </main>
 
