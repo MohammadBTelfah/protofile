@@ -36,6 +36,12 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  images: {
+    // AVIF first (smaller), WebP for browsers without it.
+    formats: ["image/avif", "image/webp"],
+    // The images in /public never change, so keep optimized copies 31 days.
+    minimumCacheTTL: 2678400,
+  },
   cacheComponents: true,
   partialPrefetching: true,
   // app/global-not-found.tsx: one 404 for both root layouts (en and ar)
