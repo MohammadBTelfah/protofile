@@ -4,7 +4,6 @@ export default function About() {
     <section className="about-section" id="about">
       <div className="about-container">
         <p className="about-intro">
-          <span className="about-wave">👋</span>
           Hey, I&apos;m Mohammad Telfah, building web and mobile experiences
           and always learning more...
         </p>

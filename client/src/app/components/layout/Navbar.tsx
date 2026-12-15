@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { House } from "lucide-react";
 import { getLenis, setScrollLocked } from "./SmoothScroll";
 
 const EMAIL = "Telfahmohammad2003@gmail.com";
@@ -121,7 +122,7 @@ export default function Navbar() {
           onClick={() => handleNavigation("home", "Home")}
           aria-label="Go to home"
         >
-          ⌂
+          <House size={18} strokeWidth={1.5} aria-hidden="true" />
         </button>
 
         <div className="navbar-links">
@@ -226,7 +227,7 @@ export default function Navbar() {
                 Please use emailing only regarding services, works,
                 potential offers or professional talk. Kindly use
                 other social media handles for other queries or
-                chatting. Thanks!
+                chatting. Thank you.
               </p>
 
               <div className="talk-modal-actions">
@@ -258,7 +259,7 @@ export default function Navbar() {
 
               <p className="talk-modal-footer">
                 I also don&apos;t like mailto links but I had to use it
-                here to avoid spam bots. Sorry!
+                here to avoid spam bots.
               </p>
             </div>
           </div>

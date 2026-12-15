@@ -35,12 +35,14 @@ const socials = [
 export default function Header() {
   return (
     <header className="site-header">
-      <a href="#home" className="hello">
-        <span className="hello-hand">👋</span>
+      <a href="#home" className="brand" aria-label="Mohammad Telfah, back to top">
+        <span className="brand-mark" aria-hidden="true">
+          MT
+        </span>
 
-        <span className="hello-text">
-          <span className="hello-default">Hello!</span>
-          <span className="hello-hover">Helloooooooo!</span>
+        <span className="brand-text" aria-hidden="true">
+          <span className="brand-name">Mohammad Telfah</span>
+          <span className="brand-role">Full-stack developer</span>
         </span>
       </a>
 
