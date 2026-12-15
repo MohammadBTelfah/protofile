@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 import { setScrollLocked } from "../layout/SmoothScroll";
+import { dictionaries, type Locale } from "../../lib/i18n";
 
 export type ProjectImage = {
   src: string;
@@ -29,6 +30,8 @@ export type Project = {
   link: string;
   liveLink?: string;
   images?: ProjectImage[];
+  /** Arabic text for the /ar page. */
+  ar?: { shortDescription: string; description: string };
 };
 
 // Intrinsic logo dimensions so next/image keeps the same layout.
@@ -67,13 +70,18 @@ const displayUrl = (url: string) =>
   url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
 type Props = {
+  locale: Locale;
   projects: Project[];
   index: number;
   onClose: () => void;
   onNavigate: (index: number) => void;
 };
 
-export default function ProjectModal({ projects, index, onClose, onNavigate }: Props) {
+export default function ProjectModal({ locale, projects, index, onClose, onNavigate }: Props) {
+  const t = dictionaries[locale].modal;
+  // In right-to-left pages the arrow keys swap meaning.
+  const forward = locale === "ar" ? "ArrowLeft" : "ArrowRight";
+  const backward = locale === "ar" ? "ArrowRight" : "ArrowLeft";
   const project = projects[index];
   const images = project.images ?? [];
   const [imageIndex, setImageIndex] = useState(0);
@@ -114,8 +122,8 @@ export default function ProjectModal({ projects, index, onClose, onNavigate }: P
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
-      if (event.key === "ArrowRight") goToImage(1);
-      if (event.key === "ArrowLeft") goToImage(-1);
+      if (event.key === forward) goToImage(1);
+      if (event.key === backward) goToImage(-1);
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -159,7 +167,7 @@ export default function ProjectModal({ projects, index, onClose, onNavigate }: P
                         type="button"
                         className="pm-icon-button"
                         onClick={() => goToImage(-1)}
-                        aria-label="Previous screenshot"
+                        aria-label={t.previousShot}
                       >
                         <ChevronLeft size={18} strokeWidth={1.5} />
                       </button>
@@ -167,7 +175,7 @@ export default function ProjectModal({ projects, index, onClose, onNavigate }: P
                         type="button"
                         className="pm-icon-button"
                         onClick={() => goToImage(1)}
-                        aria-label="Next screenshot"
+                        aria-label={t.nextShot}
                       >
                         <ChevronRight size={18} strokeWidth={1.5} />
                       </button>
@@ -180,20 +188,20 @@ export default function ProjectModal({ projects, index, onClose, onNavigate }: P
                 <span className="pm-empty-icon">
                   <ProjectIcon icon={project.icon} size={40} />
                 </span>
-                <p>No screenshots yet</p>
+                <p>{t.noShots}</p>
               </div>
             )}
           </div>
 
           {images.length > 1 && (
-            <div className="pm-thumbs" role="tablist" aria-label="Screenshots">
+            <div className="pm-thumbs" role="tablist" aria-label={t.shots}>
               {images.map((thumb, thumbIndex) => (
                 <button
                   key={thumb.src}
                   type="button"
                   role="tab"
                   aria-selected={thumbIndex === imageIndex}
-                  aria-label={`Screenshot ${thumbIndex + 1} of ${images.length}`}
+                  aria-label={t.shotLabel(thumbIndex + 1, images.length)}
                   className="pm-thumb"
                   onClick={() => setImageIndex(thumbIndex)}
                 >
@@ -208,7 +216,7 @@ export default function ProjectModal({ projects, index, onClose, onNavigate }: P
         <div className="pm-info">
           <div className="pm-topbar">
             <span className="pm-position">
-              Project {pad(index + 1)} of {pad(projects.length)}
+              {t.position(pad(index + 1), pad(projects.length))}
             </span>
 
             <div className="pm-topbar-actions">
@@ -216,7 +224,7 @@ export default function ProjectModal({ projects, index, onClose, onNavigate }: P
                 type="button"
                 className="pm-icon-button"
                 onClick={() => goToProject(-1)}
-                aria-label="Previous project"
+                aria-label={t.previousProject}
               >
                 <ChevronLeft size={18} strokeWidth={1.5} />
               </button>
@@ -224,7 +232,7 @@ export default function ProjectModal({ projects, index, onClose, onNavigate }: P
                 type="button"
                 className="pm-icon-button"
                 onClick={() => goToProject(1)}
-                aria-label="Next project"
+                aria-label={t.nextProject}
               >
                 <ChevronRight size={18} strokeWidth={1.5} />
               </button>
@@ -233,7 +241,7 @@ export default function ProjectModal({ projects, index, onClose, onNavigate }: P
                 type="button"
                 className="pm-icon-button"
                 onClick={onClose}
-                aria-label="Close project details"
+                aria-label={t.close}
               >
                 <X size={18} strokeWidth={1.5} />
               </button>
@@ -255,7 +263,7 @@ export default function ProjectModal({ projects, index, onClose, onNavigate }: P
           <dl className="pm-details">
             {project.liveLink && (
               <div>
-                <dt>Live site</dt>
+                <dt>{t.liveSite}</dt>
                 <dd>
                   <a href={project.liveLink} target="_blank" rel="noopener noreferrer">
                     {displayUrl(project.liveLink)}
@@ -264,7 +272,7 @@ export default function ProjectModal({ projects, index, onClose, onNavigate }: P
               </div>
             )}
             <div>
-              <dt>Repository</dt>
+              <dt>{t.repository}</dt>
               <dd>
                 <a href={project.link} target="_blank" rel="noopener noreferrer">
                   {displayUrl(project.link).replace("github.com/", "")}
@@ -272,7 +280,7 @@ export default function ProjectModal({ projects, index, onClose, onNavigate }: P
               </dd>
             </div>
             <div>
-              <dt>Screenshots</dt>
+              <dt>{t.shots}</dt>
               <dd>{images.length || "—"}</dd>
             </div>
           </dl>
@@ -285,7 +293,7 @@ export default function ProjectModal({ projects, index, onClose, onNavigate }: P
                 rel="noopener noreferrer"
                 className="pm-button pm-button-primary"
               >
-                Visit live site
+                {t.visitLive}
                 <ArrowUpRight size={16} strokeWidth={1.5} />
               </a>
             )}
@@ -296,7 +304,7 @@ export default function ProjectModal({ projects, index, onClose, onNavigate }: P
               className={`pm-button ${project.liveLink ? "pm-button-secondary" : "pm-button-primary"}`}
             >
               <FaGithub size={16} />
-              Source code
+              {t.source}
             </a>
           </div>
         </div>

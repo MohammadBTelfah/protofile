@@ -5,6 +5,7 @@ import {
   FaWhatsapp,
   FaInstagram,
 } from "react-icons/fa6";
+import { dictionaries, type Locale } from "../../lib/i18n";
 
 const socialLinks = [
   {
@@ -34,11 +35,27 @@ const socialLinks = [
   },
 ];
 
-export default function Footer() {
+// The tools I work with, shown in the first marquee.
+const STACK = [
+  "Next.js",
+  "React",
+  "TypeScript",
+  "Node.js",
+  "Express",
+  "Prisma",
+  "Tailwind CSS",
+  "React Query",
+  "Zustand",
+  "GitHub Actions",
+];
+
+export default function Footer({ locale }: { locale: Locale }) {
+  const t = dictionaries[locale].footer;
+
   return (
     <footer className="footer" id="footer">
       <div className="footer-top">
-        <p>Find me on</p>
+        <p>{t.findMe}</p>
 
         <div className="footer-socials">
           {socialLinks.map((social) => (
@@ -56,49 +73,39 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="footer-marquee">
+      <div className="footer-marquee" dir="ltr">
         <div className="marquee-track">
           <div className="marquee-content">
-            <span>Thanks for visiting</span>
-            <span>|</span>
-            <span>Thanks for visiting</span>
-            <span>|</span>
-            <span>Thanks for visiting</span>
-            <span>|</span>
-            <span>Thanks for visiting</span>
-            <span>|</span>
+            {STACK.map((item) => (
+              <span key={item}>{item}</span>
+            ))}
           </div>
 
           <div className="marquee-content" aria-hidden="true">
-            <span>Thanks for visiting</span>
-            <span>|</span>
-            <span>Thanks for visiting</span>
-            <span>|</span>
-            <span>Thanks for visiting</span>
-            <span>|</span>
-            <span>Thanks for visiting</span>
-            <span>|</span>
+            {STACK.map((item) => (
+              <span key={item}>{item}</span>
+            ))}
           </div>
         </div>
       </div>
 
-      <div className="footer-marquee footer-marquee-reverse">
+      <div className="footer-marquee footer-marquee-reverse" dir="ltr">
         <div className="marquee-track">
           <div className="marquee-content">
-            <span>Designed and built by Mohammad Telfah</span>
+            <span>{t.credit}</span>
             <span>|</span>
-            <span>Designed and built by Mohammad Telfah</span>
+            <span>{t.credit}</span>
             <span>|</span>
-            <span>Designed and built by Mohammad Telfah</span>
+            <span>{t.credit}</span>
             <span>|</span>
           </div>
 
           <div className="marquee-content" aria-hidden="true">
-            <span>Designed and built by Mohammad Telfah</span>
+            <span>{t.credit}</span>
             <span>|</span>
-            <span>Designed and built by Mohammad Telfah</span>
+            <span>{t.credit}</span>
             <span>|</span>
-            <span>Designed and built by Mohammad Telfah</span>
+            <span>{t.credit}</span>
             <span>|</span>
           </div>
         </div>

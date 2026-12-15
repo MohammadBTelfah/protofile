@@ -1,11 +1,10 @@
 import { ImageResponse } from "next/og";
 
 // Social preview card (1200×630) shown when the site link is shared.
-export const alt = "Mohammad Telfah, full-stack developer";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+// Used by app/(en)/opengraph-image.tsx and app/(ar)/ar/opengraph-image.tsx.
+export const ogSize = { width: 1200, height: 630 };
 
-export default function OpengraphImage() {
+export default function OgCard() {
   return new ImageResponse(
     (
       <div
@@ -75,6 +74,6 @@ export default function OpengraphImage() {
         </div>
       </div>
     ),
-    { ...size },
+    { ...ogSize },
   );
 }
