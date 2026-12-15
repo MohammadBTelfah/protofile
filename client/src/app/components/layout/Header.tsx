@@ -10,6 +10,9 @@ import LiveClock from "../ui/LiveClock";
 import SpotifyPlayer from "../ui/SpotifyPlayer";
 import { dictionaries, homePath, type Locale } from "../../lib/i18n";
 import { CV_URL } from "../../lib/cv";
+import OpenToWork from "../ui/OpenToWork";
+import PaletteButton from "../ui/PaletteButton";
+import ThemeToggle from "../ui/ThemeToggle";
 import { FileText } from "lucide-react";
 
 const socials = [
@@ -41,6 +44,7 @@ export default function Header({ locale }: { locale: Locale }) {
 
   return (
     <header className="site-header">
+      <div className="header-left">
       <a href="#home" className="brand">
         <span className="brand-mark" aria-hidden="true">
           MT
@@ -52,8 +56,14 @@ export default function Header({ locale }: { locale: Locale }) {
         </span>
       </a>
 
+      <OpenToWork locale={locale} />
+      </div>
+
       <div className="header-right">
         <div className="header-actions">
+          <PaletteButton label={dictionaries[locale].palette.open} />
+          <ThemeToggle label={dictionaries[locale].palette.theme} />
+
           <a href={CV_URL} download className="cv-link" aria-label={t.cvAria}>
             <FileText size={15} strokeWidth={1.5} aria-hidden="true" />
             <span>{t.cv}</span>

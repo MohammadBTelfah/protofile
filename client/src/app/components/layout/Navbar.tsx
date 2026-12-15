@@ -6,6 +6,7 @@ import { House, MessageCircle } from "lucide-react";
 import { getLenis, setScrollLocked } from "./SmoothScroll";
 import ContactForm from "../ui/ContactForm";
 import { dictionaries, type Locale } from "../../lib/i18n";
+import { OPEN_TALK } from "../../lib/events";
 
 const EMAIL = "Telfahmohammad2003@gmail.com";
 
@@ -26,6 +27,13 @@ export default function Navbar({ locale }: { locale: Locale }) {
   const [isTalkOpen, setIsTalkOpen] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
+
+  // Other parts of the page can open the modal (see lib/events.ts).
+  useEffect(() => {
+    const open = () => setIsTalkOpen(true);
+    window.addEventListener(OPEN_TALK, open);
+    return () => window.removeEventListener(OPEN_TALK, open);
+  }, []);
 
   // Highlight the link of the section that sits in the middle of the screen.
   useEffect(() => {

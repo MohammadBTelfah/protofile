@@ -12,6 +12,9 @@ import {
 import { FaGithub } from "react-icons/fa6";
 import { setScrollLocked } from "../layout/SmoothScroll";
 import { dictionaries, type Locale } from "../../lib/i18n";
+import ProjectIcon from "./ProjectIcon";
+import { projectPath, slugify } from "../../lib/site";
+import Link from "next/link";
 
 export type ProjectImage = {
   src: string;
@@ -35,34 +38,6 @@ export type Project = {
 };
 
 // Intrinsic logo dimensions so next/image keeps the same layout.
-const logoSizes: Record<string, [number, number]> = {
-  "/images/d-logo.png": [1024, 1024],
-  "/images/char-stack-logo.png": [1072, 1072],
-  "/images/qandeel-logo.png": [800, 840],
-  "/images/raqmu-logo.png": [1024, 1024],
-  "/images/auriq-logo.png": [1760, 1778],
-};
-
-export function ProjectIcon({ icon, size = 28 }: { icon: Project["icon"]; size?: number }) {
-  if (typeof icon !== "string") {
-    const Icon = icon;
-    return <Icon size={size} strokeWidth={1.5} aria-hidden="true" />;
-  }
-
-  const [width, height] = logoSizes[icon] ?? [100, 100];
-
-  return (
-    <Image
-      src={icon}
-      alt=""
-      width={width}
-      height={height}
-      sizes="100px"
-      className="project-logo"
-    />
-  );
-}
-
 const pad = (value: number) => String(value).padStart(2, "0");
 
 // "https://raqmu.vercel.app/en" -> "raqmu.vercel.app/en"
@@ -307,6 +282,11 @@ export default function ProjectModal({ locale, projects, index, onClose, onNavig
               {t.source}
             </a>
           </div>
+
+          <Link href={projectPath(locale, slugify(project.title))} className="pm-case-link">
+            {t.caseStudy}
+            <ArrowUpRight size={15} strokeWidth={1.5} aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </div>

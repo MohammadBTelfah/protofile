@@ -38,6 +38,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   cacheComponents: true,
   partialPrefetching: true,
+  // app/global-not-found.tsx: one 404 for both root layouts (en and ar)
+  experimental: { globalNotFound: true },
   turbopack: {
     rules: {
       "*.css": {

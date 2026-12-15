@@ -19,7 +19,9 @@ const plexArabic = IBM_Plex_Sans_Arabic({
   weight: ["400", "500", "600", "700"],
 });
 
-const SITE_URL = "https://mohammad-portfolio-nu.vercel.app";
+import { SITE_URL } from "../lib/site";
+import { Analytics } from "@vercel/analytics/next";
+import CommandPalette from "./ui/CommandPalette";
 
 export function buildMetadata(locale: Locale): Metadata {
   const t = dictionaries[locale].meta;
@@ -49,6 +51,9 @@ export function buildMetadata(locale: Locale): Metadata {
   };
 }
 
+// Runs before first paint: saved choice, else the system setting.
+const THEME_SCRIPT = `try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t}catch(e){}`;
+
 // The <html> shell used by both root layouts.
 export default function RootDocument({
   locale,
@@ -62,10 +67,20 @@ export default function RootDocument({
       lang={locale}
       dir={locale === "ar" ? "rtl" : "ltr"}
       className={`${geistSans.variable} ${geistMono.variable} ${plexArabic.variable} h-full antialiased`}
+      // The theme script sets data-theme before React hydrates.
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="min-h-full flex flex-col">
         <SmoothScroll />
         {children}
+        <CommandPalette locale={locale} />
+        {/* Cookieless page views; turn it on under Analytics in Vercel.
+            Production only: in dev it loads a debug script from another
+            domain, which the CSP blocks. */}
+        {process.env.NODE_ENV === "production" && <Analytics />}
       </body>
     </html>
   );
