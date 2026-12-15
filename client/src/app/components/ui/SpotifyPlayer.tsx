@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import {
   FaSpotify,
   FaSnowflake,
@@ -9,155 +9,33 @@ import {
   FaHeadphones,
 } from "react-icons/fa6";
 
-type SpotifyController = {
-  loadUri: (uri: string) => void;
-  play: () => void;
-  pause: () => void;
-  addListener: (
-    event: "playback_update",
-    callback: (event: {
-      data: {
-        isPaused: boolean;
-        isBuffering: boolean;
-      };
-    }) => void
-  ) => void;
-  destroy: () => void;
-};
-
-type SpotifyAPI = {
-  createController: (
-    element: HTMLElement,
-    options: {
-      width: string;
-      height: string;
-      uri: string;
-    },
-    callback: (controller: SpotifyController) => void
-  ) => void;
-};
-
-declare global {
-  interface Window {
-    onSpotifyIframeApiReady?: (api: SpotifyAPI) => void;
-    __spotifyIframeApi?: SpotifyAPI;
-  }
-}
-
 const tracks = [
   {
     title: "Show Me How",
     artist: "Men I Trust",
-    uri: "spotify:track:75IQVo8hqI1iwVZyvkN2VT",
+    id: "75IQVo8hqI1iwVZyvkN2VT",
     url: "https://open.spotify.com/track/75IQVo8hqI1iwVZyvkN2VT",
   },
   {
     title: "Numb",
     artist: "Men I Trust",
-    uri: "spotify:track:6Ijmj8Z0L31hCp5pLZnT5U",
+    id: "6Ijmj8Z0L31hCp5pLZnT5U",
     url: "https://open.spotify.com/track/6Ijmj8Z0L31hCp5pLZnT5U",
   },
   {
     title: "Lauren",
     artist: "Men I Trust",
-    uri: "spotify:track:62zFcDLa1CjCY9yp6VO4ga",
+    id: "62zFcDLa1CjCY9yp6VO4ga",
     url: "https://open.spotify.com/track/62zFcDLa1CjCY9yp6VO4ga",
   },
 ];
 
 export default function SpotifyPlayer() {
   const [isOpen, setIsOpen] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
   const [selectedTrack, setSelectedTrack] = useState(0);
-  const [playerReady, setPlayerReady] = useState(false);
-
-  const playerElement = useRef<HTMLDivElement>(null);
-  const controller = useRef<SpotifyController | null>(null);
-
-  // Initialize Spotify Player
-  useEffect(() => {
-    let cancelled = false;
-
-    const initializePlayer = (api: SpotifyAPI) => {
-      if (
-        cancelled ||
-        !playerElement.current ||
-        controller.current
-      ) {
-        return;
-      }
-
-      // Spotify replaces the element it receives with an iframe, so give it
-      // a child node React doesn't manage (keeps .spotify-embed-player styles
-      // and avoids React removeChild errors on unmount).
-      const mountNode = document.createElement("div");
-      playerElement.current.appendChild(mountNode);
-
-      api.createController(
-        mountNode,
-        {
-          width: "100%",
-          height: "152",
-          uri: tracks[0].uri,
-        },
-        (embedController) => {
-          if (cancelled) {
-            embedController.destroy();
-            return;
-          }
-
-          controller.current = embedController;
-          setPlayerReady(true);
-
-          embedController.addListener("playback_update", (event) => {
-            setIsPlaying(
-              !event.data.isPaused && !event.data.isBuffering
-            );
-          });
-        }
-      );
-    };
-
-    if (window.__spotifyIframeApi) {
-      initializePlayer(window.__spotifyIframeApi);
-    } else {
-      window.onSpotifyIframeApiReady = (api) => {
-        window.__spotifyIframeApi = api;
-        initializePlayer(api);
-      };
-
-      const existingScript = document.querySelector(
-        'script[src="https://open.spotify.com/embed/iframe-api/v1"]'
-      );
-
-      if (!existingScript) {
-        const script = document.createElement("script");
-        script.src =
-          "https://open.spotify.com/embed/iframe-api/v1";
-        script.async = true;
-        document.body.appendChild(script);
-      }
-    }
-
-    const container = playerElement.current;
-
-    return () => {
-      cancelled = true;
-      controller.current?.destroy();
-      controller.current = null;
-      container?.replaceChildren();
-    };
-  }, []);
-
-  // Change Track
-  const playTrack = (index: number) => {
-    setSelectedTrack(index);
-
-    if (!controller.current || !playerReady) return;
-
-    controller.current.loadUri(tracks[index].uri);
-    controller.current.play();
-  };
+  // Load the embed only after the popup is first opened, then keep it
+  // mounted so music keeps playing when the popup closes.
+  const [hasOpened, setHasOpened] = useState(false);
 
   const currentTrack = tracks[selectedTrack];
 
@@ -166,10 +44,11 @@ export default function SpotifyPlayer() {
       {/* Spotify Trigger */}
       <button
         type="button"
-        className={`spotify-trigger ${
-          isPlaying ? "is-playing" : ""
-        }`}
-        onClick={() => setIsOpen((value) => !value)}
+        className="spotify-trigger"
+        onClick={() => {
+          setIsOpen((value) => !value);
+          setHasOpened(true);
+        }}
         aria-label="Open Spotify player"
         title="Spotify"
         aria-expanded={isOpen}
@@ -179,15 +58,6 @@ export default function SpotifyPlayer() {
           size={25}
           className="spotify-icon"
         />
-
-        {/* Equalizer - Only When Playing */}
-        {isPlaying && (
-          <span className="music-equalizer" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </span>
-        )}
 
         <svg
           className="social-hover-line"
@@ -228,7 +98,7 @@ export default function SpotifyPlayer() {
           <button
             type="button"
             className={selectedTrack === 0 ? "active" : ""}
-            onClick={() => playTrack(0)}
+            onClick={() => setSelectedTrack(0)}
             aria-label="Show Me How"
           >
             <FaSnowflake />
@@ -237,7 +107,7 @@ export default function SpotifyPlayer() {
           <button
             type="button"
             className={selectedTrack === 1 ? "active" : ""}
-            onClick={() => playTrack(1)}
+            onClick={() => setSelectedTrack(1)}
             aria-label="Numb"
           >
             <FaGuitar />
@@ -246,7 +116,7 @@ export default function SpotifyPlayer() {
           <button
             type="button"
             className={selectedTrack === 2 ? "active" : ""}
-            onClick={() => playTrack(2)}
+            onClick={() => setSelectedTrack(2)}
             aria-label="Lauren"
           >
             <FaHeadphones />
@@ -269,10 +139,19 @@ export default function SpotifyPlayer() {
         </div>
 
         {/* Spotify Embed */}
-        <div
-          className="spotify-embed-player"
-          ref={playerElement}
-        />
+        <div className="spotify-embed-player">
+          {hasOpened && (
+            <iframe
+              key={currentTrack.id}
+              src={`https://open.spotify.com/embed/track/${currentTrack.id}`}
+              title={`${currentTrack.title} by ${currentTrack.artist} on Spotify`}
+              width="100%"
+              height="152"
+              loading="lazy"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            />
+          )}
+        </div>
 
         {/* Listen on Spotify */}
         <a

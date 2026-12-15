@@ -28,24 +28,16 @@ export const metadata: Metadata = {
       "Explore Mohammad Telfah's portfolio, projects, and development skills.",
     url: "https://mohammad-portfolio-nu.vercel.app",
     siteName: "Mohammad Telfah Portfolio",
-    images: [
-      {
-        url: "/images/og-image.jpg",
-        width: 500,
-        height: 500,
-        alt: "Mohammad Telfah Personal Logo",
-      },
-    ],
+    // The image comes from app/opengraph-image.tsx
     locale: "en_US",
     type: "website",
   },
 
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Mohammad Telfah | Portfolio",
     description:
       "Explore Mohammad Telfah's portfolio, projects, and development skills.",
-    images: ["/images/og-image.jpg"],
   },
 };
 
