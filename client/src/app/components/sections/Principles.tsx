@@ -10,35 +10,35 @@ const principles = [
   {
     title: "Latest Tech",
     description:
-      "Stay ahead with cutting-edge frameworks and libraries for a modern web experience.",
+      "Current frameworks and libraries, kept up to date in every project.",
     icon: Crown,
     className: "principle-tech",
   },
   {
     title: "Responsiveness",
     description:
-      "Seamless adaptation across devices for a flawless user experience everywhere.",
+      "Layouts that work on phones, tablets and desktops alike.",
     icon: PanelsTopLeft,
     className: "principle-responsive",
   },
   {
     title: "Beautiful UX",
     description:
-      "Aesthetic designs that blend style with usability for a polished interface.",
+      "Interfaces that balance a distinct look with ease of use.",
     icon: Shapes,
     className: "principle-ux",
   },
   {
     title: "Performance",
     description:
-      "Optimized for speed and efficiency, delivering lightning-fast digital experiences.",
+      "Fast page loads and smooth interactions, even on slower devices.",
     icon: Rocket,
     className: "principle-performance",
   },
   {
     title: "Beautiful UI",
     description:
-      "Crafting intuitive and enjoyable interactions that keep users engaged.",
+      "Clear, consistent visuals that make every screen easy to read.",
     icon: BadgeCheck,
     className: "principle-ui",
   },

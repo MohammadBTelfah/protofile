@@ -105,7 +105,7 @@ export default function Terminal() {
           </p>
 
           <p className="terminal-output">
-            <span className="terminal-bot">bot@gpt:~$</span> {displayedText}
+            {displayedText}
             {hasEntered && displayedText.length < quote.length && (
               <span className="terminal-cursor" />
             )}

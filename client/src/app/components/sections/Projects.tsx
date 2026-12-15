@@ -1,37 +1,16 @@
 
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
-import Image from "next/image";
-import { ArrowUpRight, Box, ExternalLink, X, Globe } from "lucide-react";
-import { FaGithub } from "react-icons/fa6";
-import { setScrollLocked } from "../layout/SmoothScroll";
-
-type ProjectImage = {
-  width: number;
-  height: number;
-  src: string;
-  alt: string;
-};
-
-type Project = {
-  id: number;
-  icon: string;
-  title: string;
-  shortDescription: string;
-  description: string;
-  link: string;
-  liveLink?: string;
-  liveDemo?: string;
-  images?: ProjectImage[];
-};
+import { useState, type CSSProperties } from "react";
+import { ArrowUpRight, Compass, ExternalLink, Megaphone } from "lucide-react";
+import ProjectModal, { ProjectIcon, type Project } from "../ui/ProjectModal";
 
 const projects: Project[] = [
   {
     id: 1,
-    icon: "🧭",
+    icon: Compass,
     title: "Masar AI",
-    shortDescription: "AI-powered personalized learning roadmaps.",
+    shortDescription: "AI-powered personalized learning roadmaps",
     description:
       "Masar AI helps you create a complete learning roadmap for any topic. For example, if you want to learn Python, you can describe your goal and receive a structured learning path to help guide your journey.",
     link: "https://github.com/MohammadBTelfah/Masar-AI",
@@ -41,7 +20,7 @@ const projects: Project[] = [
     id: 2,
     icon: "/images/d-logo.png",
     title: "Damanah",
-    shortDescription: "AI-powered construction analysis platform.",
+    shortDescription: "AI-powered construction analysis platform",
     description:
       "My graduation project. Damanah allows users to upload a house plan, then uses AI to analyze the file and estimate construction quantities and costs. It also helps users connect with contractors, compare offers, and manage projects, contracts, and construction progress in one place.",
     link: "https://github.com/MohammadBTelfah/Damanah",
@@ -89,7 +68,7 @@ const projects: Project[] = [
     icon: "/images/char-stack-logo.png",
     title: "Char & Stack",
     shortDescription:
-      "Modern bilingual restaurant website with an online ordering experience.",
+      "Modern bilingual restaurant website with an online ordering experience",
     description:
       "A modern restaurant website designed to showcase Char & Stack's brand, menu, and dining experience. Features an interactive homepage, menu browsing, branch information, franchise section, contact details, Arabic language support, and online ordering. Built with a premium visual identity and responsive layouts for desktop and mobile devices.",
     link: "https://github.com/MohammadBTelfah/char_and_stack",
@@ -117,10 +96,10 @@ const projects: Project[] = [
   },
   {
     id: 4,
-    icon: "📢",
+    icon: Megaphone,
     title: "Majara",
     shortDescription:
-      "A platform for posting and discovering service requests.",
+      "A platform for posting and discovering service requests",
     description:
       "Majara is a platform where users can post requests for services. For example, if you need someone to design a website, you can publish your request and connect with people who can help.",
     link: "https://github.com/MohammadBTelfah/Majara",
@@ -131,7 +110,7 @@ const projects: Project[] = [
     icon: "/images/qandeel-logo.png",
     title: "Qandeel",
     shortDescription:
-      "A modern e-commerce store for technology and everyday essentials.",
+      "A modern e-commerce store for technology and everyday essentials",
     description:
       "Qandeel is a modern e-commerce website designed to provide a smooth and enjoyable online shopping experience. The project features a warm, elegant visual identity, responsive layouts for desktop and mobile, product categories, search and sorting functionality, product cards with ratings and stock information, and a clean product browsing experience. The design combines a cozy aesthetic with a practical shopping interface.",
     link: "https://github.com/MohammadBTelfah/TalafhaStore",
@@ -168,7 +147,7 @@ const projects: Project[] = [
     icon: "/images/raqmu-logo.png",
     title: "RAQMU",
     shortDescription:
-      "A bilingual tourism website showcasing the beauty of Jordan.",
+      "A bilingual tourism website showcasing the beauty of Jordan",
     description:
       "RAQMU is a tourism website dedicated to exploring Jordan's destinations, culture, and experiences. The project features an immersive visual design, destination pages, local food experiences, and a trip booking interface. It supports both Arabic and English, providing visitors with an engaging way to discover Jordan and plan their journey.",
     link: "https://github.com/MohammadBTelfah/raqmu",
@@ -217,7 +196,7 @@ const projects: Project[] = [
     icon: "/images/auriq-logo.png",
     title: "Auriq",
     shortDescription:
-      "A modern e-commerce platform for fashion and technology products.",
+      "A modern e-commerce platform for fashion and technology products",
     description:
       "Auriq is a modern e-commerce platform designed to provide a premium online shopping experience. The website features a clean and elegant interface, product browsing and filtering, detailed product pages, user authentication, and a responsive design. It combines fashion and technology products in a visually engaging storefront.",
     link: "https://github.com/MohammadBTelfah/auriq",
@@ -251,61 +230,9 @@ const projects: Project[] = [
   },
 ];
 
-// Intrinsic logo dimensions so next/image keeps the same layout.
-const logoSizes: Record<string, [number, number]> = {
-  "/images/d-logo.png": [1024, 1024],
-  "/images/char-stack-logo.png": [1072, 1072],
-  "/images/qandeel-logo.png": [800, 840],
-  "/images/raqmu-logo.png": [1024, 1024],
-  "/images/auriq-logo.png": [1760, 1778],
-};
 
 export default function Projects() {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-
-  const closeModal = () => setSelectedProject(null);
-
-  useEffect(() => {
-    if (!selectedProject) return;
-
-    const previousOverflow = document.body.style.overflow;
-
-    document.body.style.overflow = "hidden";
-    setScrollLocked(true);
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        closeModal();
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      setScrollLocked(false);
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [selectedProject]);
-
-  const renderProjectIcon = (icon: string) => {
-    if (icon.startsWith("/")) {
-      const [width, height] = logoSizes[icon] ?? [100, 100];
-
-      return (
-        <Image
-          src={icon}
-          alt=""
-          width={width}
-          height={height}
-          sizes="100px"
-          className="project-logo"
-        />
-      );
-    }
-
-    return icon;
-  };
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
     <section className="projects-section" id="projects">
@@ -322,7 +249,7 @@ export default function Projects() {
               key={project.id}
               type="button"
               className="project-card"
-              onClick={() => setSelectedProject(project)}
+              onClick={() => setOpenIndex(index)}
               style={
                 {
                   "--card-index": index,
@@ -334,7 +261,7 @@ export default function Projects() {
               </div>
 
               <div className="project-icon">
-                {renderProjectIcon(project.icon)}
+                <ProjectIcon icon={project.icon} />
               </div>
 
               <div className="project-info">
@@ -355,119 +282,18 @@ export default function Projects() {
           rel="noopener noreferrer"
           className="projects-github-link"
         >
-          Visit GitHub to see More
+          More on GitHub
           <ExternalLink size={20} strokeWidth={1.8} />
         </a>
       </div>
 
-      {selectedProject && (
-        <div
-          className="project-modal-overlay"
-          onClick={closeModal}
-          data-lenis-prevent
-        >
-          <div
-            className="project-modal"
-            onClick={(event) => event.stopPropagation()}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="project-modal-title"
-          >
-            <div className="project-modal-handle" />
-
-            <div className="project-modal-store">
-              <Box size={26} strokeWidth={1.8} />
-
-              <span>Mohammad Telfah&apos;s Projects</span>
-
-              <button
-                type="button"
-                className="project-modal-close"
-                onClick={closeModal}
-                aria-label="Close project details"
-              >
-                <X size={26} strokeWidth={1.8} />
-              </button>
-            </div>
-
-            <div className="project-modal-project">
-              <div className="project-modal-icon">
-                {renderProjectIcon(selectedProject.icon)}
-              </div>
-
-              <div className="project-modal-project-info">
-                <h3 id="project-modal-title">{selectedProject.title}</h3>
-
-                <a
-                  href={selectedProject.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="project-modal-url"
-                >
-                  GitHub repository
-                </a>
-              </div>
-            </div>
-
-            <div className="project-modal-preview">
-              {selectedProject.images && selectedProject.images.length > 0 ? (
-                <div className="project-image-gallery">
-                  {selectedProject.images.map((image, index) => (
-                    <figure className="project-gallery-image" key={image.src}>
-                      <Image
-                        src={image.src}
-                        alt={image.alt}
-                        width={image.width}
-                        height={image.height}
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                      />
-
-                      <figcaption className="project-image-number">
-                        {String(index + 1).padStart(2, "0")}
-                      </figcaption>
-                    </figure>
-                  ))}
-                </div>
-              ) : (
-                <div className="project-preview-placeholder">
-                  <span>{renderProjectIcon(selectedProject.icon)}</span>
-
-                  <p>{selectedProject.title}</p>
-                </div>
-              )}
-            </div>
-
-            <p className="project-modal-description">
-              {selectedProject.description}
-            </p>
-
-            <div className="project-modal-actions">
-              {selectedProject.liveLink && (
-                <a
-                  href={selectedProject.liveLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="project-modal-visit"
-                >
-                  <Globe size={19} />
-                  Live Demo
-                  <ExternalLink size={17} />
-                </a>
-              )}
-
-              <a
-                href={selectedProject.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-modal-visit"
-              >
-                <FaGithub size={19} />
-                View on GitHub
-                <ExternalLink size={17} />
-              </a>
-            </div>
-          </div>
-        </div>
+      {openIndex !== null && (
+        <ProjectModal
+          projects={projects}
+          index={openIndex}
+          onClose={() => setOpenIndex(null)}
+          onNavigate={setOpenIndex}
+        />
       )}
     </section>
   );

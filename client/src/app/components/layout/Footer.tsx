@@ -38,7 +38,7 @@ export default function Footer() {
   return (
     <footer className="footer" id="footer">
       <div className="footer-top">
-        <p>Connect with me on:</p>
+        <p>Find me on</p>
 
         <div className="footer-socials">
           {socialLinks.map((social) => (
@@ -59,24 +59,24 @@ export default function Footer() {
       <div className="footer-marquee">
         <div className="marquee-track">
           <div className="marquee-content">
-            <span>Thanks for visiting my portfolio!</span>
+            <span>Thanks for visiting</span>
             <span>|</span>
-            <span>Thanks for visiting my portfolio!</span>
+            <span>Thanks for visiting</span>
             <span>|</span>
-            <span>Thanks for visiting my portfolio!</span>
+            <span>Thanks for visiting</span>
             <span>|</span>
-            <span>Thanks for visiting my portfolio!</span>
+            <span>Thanks for visiting</span>
             <span>|</span>
           </div>
 
           <div className="marquee-content" aria-hidden="true">
-            <span>Thanks for visiting my portfolio!</span>
+            <span>Thanks for visiting</span>
             <span>|</span>
-            <span>Thanks for visiting my portfolio!</span>
+            <span>Thanks for visiting</span>
             <span>|</span>
-            <span>Thanks for visiting my portfolio!</span>
+            <span>Thanks for visiting</span>
             <span>|</span>
-            <span>Thanks for visiting my portfolio!</span>
+            <span>Thanks for visiting</span>
             <span>|</span>
           </div>
         </div>
@@ -85,20 +85,20 @@ export default function Footer() {
       <div className="footer-marquee footer-marquee-reverse">
         <div className="marquee-track">
           <div className="marquee-content">
-            <span>Code &amp; Crafted with ❤️ by Mohammad Telfah</span>
+            <span>Designed and built by Mohammad Telfah</span>
             <span>|</span>
-            <span>Code &amp; Crafted with ❤️ by Mohammad Telfah</span>
+            <span>Designed and built by Mohammad Telfah</span>
             <span>|</span>
-            <span>Code &amp; Crafted with ❤️ by Mohammad Telfah</span>
+            <span>Designed and built by Mohammad Telfah</span>
             <span>|</span>
           </div>
 
           <div className="marquee-content" aria-hidden="true">
-            <span>Code &amp; Crafted with ❤️ by Mohammad Telfah</span>
+            <span>Designed and built by Mohammad Telfah</span>
             <span>|</span>
-            <span>Code &amp; Crafted with ❤️ by Mohammad Telfah</span>
+            <span>Designed and built by Mohammad Telfah</span>
             <span>|</span>
-            <span>Code &amp; Crafted with ❤️ by Mohammad Telfah</span>
+            <span>Designed and built by Mohammad Telfah</span>
             <span>|</span>
           </div>
         </div>

@@ -11,12 +11,12 @@ export default async function Support() {
     <section className="support-section" id="support">
       <div className="support-content">
         <div className="support-heading">
-          <span className="support-label">SUPPORT</span>
+          <span className="support-label">Support</span>
 
           <h2>Enjoying my content?</h2>
 
           <p>
-            Consider supporting my work with a coffee! Your support helps
+            Consider supporting my work with a coffee. Your support helps
             me continue building, learning, and creating better projects.
           </p>
 
