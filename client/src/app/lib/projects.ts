@@ -1,25 +1,9 @@
-import { Compass, Megaphone } from "lucide-react";
 import type { Project } from "../components/ui/ProjectModal";
 import type { Locale } from "./i18n";
 
 export const projects: Project[] = [
   {
     id: 1,
-    icon: Compass,
-    title: "Masar AI",
-    ar: {
-      shortDescription: "خرائط تعلّم مخصّصة بالذكاء الاصطناعي",
-      description:
-        "مسار AI بساعدك تبني خطة تعلّم كاملة لأي موضوع. مثلاً إذا بدك تتعلم Python، بتوصف هدفك وبتحصل على مسار تعلّم مرتّب يوجّهك خطوة بخطوة.",
-    },
-    shortDescription: "AI-powered personalized learning roadmaps",
-    description:
-      "Masar AI helps you create a complete learning roadmap for any topic. For example, if you want to learn Python, you can describe your goal and receive a structured learning path to help guide your journey.",
-    link: "https://github.com/MohammadBTelfah/Masar-AI",
-    images: [],
-  },
-  {
-    id: 2,
     icon: "/images/d-logo.png",
     title: "Damanah",
     ar: {
@@ -71,7 +55,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 3,
+    id: 2,
     icon: "/images/char-stack-logo.png",
     title: "Char & Stack",
     ar: {
@@ -107,23 +91,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 4,
-    icon: Megaphone,
-    title: "Majara",
-    ar: {
-      shortDescription: "منصة لنشر طلبات الخدمات وإيجادها",
-      description:
-        "مجرة منصة بينشر فيها المستخدم طلبات خدمات. مثلاً إذا بدك حدا يصمملك موقع، بتنشر طلبك وبتتواصل مع ناس بقدروا يساعدوك.",
-    },
-    shortDescription:
-      "A platform for posting and discovering service requests",
-    description:
-      "Majara is a platform where users can post requests for services. For example, if you need someone to design a website, you can publish your request and connect with people who can help.",
-    link: "https://github.com/MohammadBTelfah/Majara",
-    images: [],
-  },
-  {
-    id: 5,
+    id: 3,
     icon: "/images/qandeel-logo.png",
     title: "Qandeel",
     ar: {
@@ -165,7 +133,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 6,
+    id: 4,
     icon: "/images/raqmu-logo.png",
     title: "RAQMU",
     ar: {
@@ -219,7 +187,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 7,
+    id: 5,
     icon: "/images/auriq-logo.png",
     title: "Auriq",
     ar: {

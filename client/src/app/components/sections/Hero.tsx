@@ -73,7 +73,20 @@ function shapeArabic(letters: string[]) {
   });
 }
 
-function HoverLetters({ text, arabic = false }: { text: string; arabic?: boolean }) {
+// Rise timing, shared by the CSS rise (globals.css) and the GSAP scramble.
+const RISE_START = 0.15;
+const RISE_STAGGER = 0.06;
+const SECOND_LINE = 0.35;
+
+function HoverLetters({
+  text,
+  arabic = false,
+  offset = 0,
+}: {
+  text: string;
+  arabic?: boolean;
+  offset?: number;
+}) {
   const letters = Array.from(text);
   const shaped = arabic ? shapeArabic(letters) : letters;
 
@@ -86,7 +99,10 @@ function HoverLetters({ text, arabic = false }: { text: string; arabic?: boolean
           aria-hidden="true"
         >
           <span className="hero-letter-mask">
-            <span className="hero-letter-rise">
+            <span
+              className="hero-letter-rise"
+              style={{ "--rise-delay": `${RISE_START + offset + index * RISE_STAGGER}s` } as React.CSSProperties}
+            >
               <span className="hero-letter" data-letter={letter}>
                 {letter}
               </span>
@@ -117,25 +133,20 @@ export default function Hero({ locale }: { locale: Locale }) {
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        // 1) Intro: each letter rises from behind a mask while scrambling.
-        const intro = gsap.timeline({ delay: 0.15 });
+        // 1) Intro. The letters rise with a CSS animation from the first
+        // paint (globals.css), so the name doesn't wait for JavaScript.
+        // GSAP adds the scramble on top, timed against that same clock.
+        const elapsed = performance.now() / 1000;
+        const intro = gsap.timeline();
 
         (["#hero-first", "#hero-last"] as const).forEach((line, lineIndex) => {
           const rises = gsap.utils.toArray<HTMLElement>(
             `${line} .hero-letter-rise`
           );
 
-          intro.fromTo(
-            rises,
-            { yPercent: 115, visibility: "visible" },
-            {
-              yPercent: 0,
-              duration: 0.9,
-              ease: "expo.out",
-              stagger: 0.06,
-            },
-            lineIndex === 0 ? 0 : 0.35
-          );
+          // Scrambling letters that already landed looks like a glitch,
+          // so skip it when the page hydrated late (slow devices).
+          if (elapsed > 1.2) return;
 
           rises.forEach((rise, index) => {
             const letter = rise.querySelector<HTMLElement>(".hero-letter");
@@ -152,7 +163,7 @@ export default function Hero({ locale }: { locale: Locale }) {
                 },
                 ease: "none",
               },
-              (lineIndex === 0 ? 0 : 0.35) + index * 0.06
+              Math.max(0, RISE_START + (lineIndex === 0 ? 0 : SECOND_LINE) + index * RISE_STAGGER - elapsed)
             );
           });
         });
@@ -163,13 +174,13 @@ export default function Hero({ locale }: { locale: Locale }) {
             { y: -40, opacity: 0, rotation: -25, duration: 0.9, ease: "back.out(2)" },
             0.7
           )
-          .from(
-            ".hero-orbit-text",
-            { opacity: 0, duration: 1.4, ease: "power2.out" },
-            0.4
-          )
-          // Remove the mask so hover / magnet effects aren't clipped.
-          .set(".hero-letter-mask", { clipPath: "none" });
+          // Remove the mask once the rise is over, so hover / magnet
+          // effects aren't clipped.
+          .set(
+            ".hero-letter-mask",
+            { clipPath: "none" },
+            Math.max(0, RISE_START + SECOND_LINE + 8 * RISE_STAGGER + 0.9 - elapsed)
+          );
 
         // 2) Scroll: the two lines split apart and the letters scatter.
         const scroll = gsap.timeline({
@@ -297,7 +308,7 @@ export default function Hero({ locale }: { locale: Locale }) {
           </h1>
 
           <h2 className="hero-surname" id="hero-last" aria-label={name.lastLabel} dir={arabic ? "rtl" : "ltr"}>
-            <HoverLetters text={name.last} arabic={arabic} />
+            <HoverLetters text={name.last} arabic={arabic} offset={SECOND_LINE} />
           </h2>
         </div>
       </div>
