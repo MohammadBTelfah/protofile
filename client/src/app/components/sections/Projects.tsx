@@ -70,7 +70,7 @@ const projects: Project[] = [
   },
   {
     id: 3,
-    icon: "/images/char-stack-logo.png",
+    icon: "../../../../public/images/char-and-stack-logo.png",
     title: "Char & Stack",
     shortDescription:
       "Modern bilingual restaurant website with an online ordering experience.",
