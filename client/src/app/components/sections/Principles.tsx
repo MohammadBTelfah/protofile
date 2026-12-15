@@ -31,14 +31,14 @@ const principles = [
   {
     title: "Performance",
     description:
-      "Crafting intuitive and enjoyable interactions that keep users engaged.",
+      "Optimized for speed and efficiency, delivering lightning-fast digital experiences.",
     icon: Rocket,
     className: "principle-performance",
   },
   {
     title: "Beautiful UI",
     description:
-      "Optimized for speed and efficiency, delivering lightning-fast digital experiences.",
+      "Crafting intuitive and enjoyable interactions that keep users engaged.",
     icon: BadgeCheck,
     className: "principle-ui",
   },

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import {
   ArrowLeft,
   ArrowRight,
@@ -21,6 +22,8 @@ const experiences = [
     date: "16 Oct 2024 – 14 Jul 2025",
     detail: "212 Hours",
     logo: "/images/sdk-logo.png",
+    logoWidth: 950,
+    logoHeight: 945,
     type: "Certified",
     icon: "clock",
     theme: "sdk",
@@ -35,6 +38,8 @@ const experiences = [
     date: "Completed in 2023",
     detail: "Mobile Development (Flutter)",
     logo: "/images/hope-logo.png",
+    logoWidth: 1124,
+    logoHeight: 1124,
     type: "Completed",
     icon: "layers",
     theme: "hope",
@@ -84,19 +89,25 @@ export default function Experience() {
                   >
                     {/* الخلفية: الشعار */}
                     <div className="experience-watermark">
-                      <img
+                      <Image
                         src={experience.logo}
                         alt=""
                         aria-hidden="true"
+                        width={experience.logoWidth}
+                        height={experience.logoHeight}
+                        sizes="520px"
                       />
                     </div>
 
                     {/* المحتوى */}
                     <div className="experience-card-content">
                       <div className="experience-company">
-                        <img
+                        <Image
                           src={experience.logo}
                           alt={`${experience.companyName} logo`}
+                          width={experience.logoWidth}
+                          height={experience.logoHeight}
+                          sizes="70px"
                           className="experience-logo"
                         />
 

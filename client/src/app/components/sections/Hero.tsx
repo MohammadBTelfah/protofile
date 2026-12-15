@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef } from "react";
 import type { PointerEvent } from "react";
 
 const techPaths = [
@@ -66,11 +66,24 @@ function HoverLetters({ text }: { text: string }) {
   );
 }
 
+const nameTransform = (x: number, y: number) =>
+  `perspective(1000px) rotateX(${x}deg) rotateY(${y}deg)`;
+
 export default function Hero() {
-  const [rotation, setRotation] = useState({
-    x: 0,
-    y: 0,
-  });
+  // نعدّل الـ transform مباشرة على العنصر بدل setState مع كل حركة ماوس
+  const nameRef = useRef<HTMLDivElement>(null);
+  const frame = useRef(0);
+
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+
+  function setRotation({ x, y }: { x: number; y: number }) {
+    cancelAnimationFrame(frame.current);
+    frame.current = requestAnimationFrame(() => {
+      if (nameRef.current) {
+        nameRef.current.style.transform = nameTransform(x, y);
+      }
+    });
+  }
 
   function handleNameMove(e: PointerEvent<HTMLDivElement>) {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -131,16 +144,11 @@ export default function Hero() {
         </div>
 
         <div
+          ref={nameRef}
           className="hero-name-group"
           onPointerMove={handleNameMove}
           onPointerLeave={resetName}
-          style={{
-            transform: `
-              perspective(1000px)
-              rotateX(${rotation.x}deg)
-              rotateY(${rotation.y}deg)
-            `,
-          }}
+          style={{ transform: nameTransform(0, 0) }}
         >
           <h1 className="hero-name" aria-label="Mohammad">
             <HoverLetters text="MOHAMMAD" />

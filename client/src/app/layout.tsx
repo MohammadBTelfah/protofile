@@ -30,8 +30,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/og-image.jpg",
-        width: 512,
-        height: 512,
+        width: 500,
+        height: 500,
         alt: "Mohammad Telfah Personal Logo",
       },
     ],
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   },
 
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "Mohammad Telfah | Portfolio",
     description:
       "Explore Mohammad Telfah's portfolio, projects, and development skills.",

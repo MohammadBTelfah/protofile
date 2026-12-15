@@ -172,7 +172,7 @@ export default function Navbar() {
               NAVIGATING TO
             </span>
 
-            <h1>{sectionName}</h1>
+            <p className="navigation-overlay-title">{sectionName}</p>
           </div>
         </div>
       )}

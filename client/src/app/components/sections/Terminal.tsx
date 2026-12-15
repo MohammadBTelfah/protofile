@@ -30,10 +30,9 @@ export default function Terminal() {
   const [loginTime, setLoginTime] = useState("Loading...");
   const [hasEntered, setHasEntered] = useState(false);
 
-  const terminalRef = useRef(null);
+  const terminalRef = useRef<HTMLDivElement>(null);
 
-  // تحديث وقت الدخول بعد تحميل الصفحة
-
+  // تحديث وقت الدخول وبدء الكتابة عند ظهور التيرمنال على الشاشة
   useEffect(() => {
     const terminal = terminalRef.current;
 
@@ -45,29 +44,6 @@ export default function Terminal() {
           setLoginTime(getLoginTime());
           setHasEntered(true);
 
-          observer.disconnect();
-        }
-      },
-      {
-        threshold: 0.3,
-      },
-    );
-
-    observer.observe(terminal);
-
-    return () => observer.disconnect();
-  }, []);
-
-  // مراقبة ظهور التيرمنال على الشاشة
-  useEffect(() => {
-    const terminal = terminalRef.current;
-
-    if (!terminal) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setHasEntered(true);
           observer.disconnect();
         }
       },

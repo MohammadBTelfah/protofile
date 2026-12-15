@@ -87,8 +87,14 @@ export default function SpotifyPlayer() {
         return;
       }
 
+      // Spotify replaces the element it receives with an iframe, so give it
+      // a child node React doesn't manage (keeps .spotify-embed-player styles
+      // and avoids React removeChild errors on unmount).
+      const mountNode = document.createElement("div");
+      playerElement.current.appendChild(mountNode);
+
       api.createController(
-        playerElement.current,
+        mountNode,
         {
           width: "100%",
           height: "152",
@@ -133,10 +139,13 @@ export default function SpotifyPlayer() {
       }
     }
 
+    const container = playerElement.current;
+
     return () => {
       cancelled = true;
       controller.current?.destroy();
       controller.current = null;
+      container?.replaceChildren();
     };
   }, []);
 

@@ -24,7 +24,7 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 a {
@@ -1478,9 +1478,10 @@ a {
   position: relative;
   min-height: 100vh;
   padding: 110px 24px;
-  overflow: hidden;
+  /* The project modal renders inside this section: don't clip its fixed overlay. */
+  overflow: visible !important;
   background: #ffffff;
-  isolation: isolate;
+  isolation: auto;
 }
 
 /* Moving grid background */
@@ -1505,6 +1506,7 @@ a {
   background-size: 48px 48px;
 
   animation: moveProjectsGrid 8s linear infinite;
+  overflow: hidden;
 }
 
 @keyframes moveProjectsGrid {
@@ -1885,6 +1887,8 @@ a {
   transition:
     transform 0.2s ease,
     background 0.2s ease;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .project-modal-visit:hover {
@@ -2734,6 +2738,10 @@ a {
   display: flex;
   align-items: flex-start;
   gap: 15px;
+  opacity: 0;
+  transform: translateY(25px);
+  animation: publishComment 0.6s ease forwards;
+  animation-delay: calc(var(--supporter-index) * 0.35s);
 }
 
 .supporter-avatar {
@@ -2841,16 +2849,6 @@ a {
   .supporter-info p {
     font-size: 0.95rem;
   }
-}
-.supporter-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 15px;
-
-  opacity: 0;
-  transform: translateY(25px);
-  animation: publishComment 0.6s ease forwards;
-  animation-delay: calc(var(--supporter-index) * 0.35s);
 }
 
 @keyframes publishComment {
@@ -3288,7 +3286,7 @@ font-weight: 700;
 letter-spacing: 0.25em;
 }
 
-.navigation-overlay h1 {
+.navigation-overlay .navigation-overlay-title {
 margin: 0;
 
 color: #ffffff;
@@ -3344,7 +3342,7 @@ transform: translateY(-15px);
 }
 
 @media (max-width: 650px) {
-.navigation-overlay h1 {
+.navigation-overlay .navigation-overlay-title {
 font-size: clamp(2.4rem, 12vw, 4rem);
 }
 
@@ -3594,10 +3592,6 @@ body {
   width: 100%;
   max-width: 100%;
   min-width: 320px;
-}
-
-body {
-  overflow-x: clip;
 }
 
 #__next,
@@ -4805,17 +4799,6 @@ a {
    Overrides older project gallery rules and fixes modal clipping.
 ========================================================= */
 
-/* The modal is rendered inside this section in the current JSX.
-   Do not clip the fixed overlay at the section boundary. */
-.projects-section {
-  overflow: visible !important;
-  isolation: auto;
-}
-
-.projects-grid-background {
-  overflow: hidden;
-}
-
 .project-modal-overlay {
   position: fixed !important;
   inset: 0 !important;
@@ -4951,11 +4934,6 @@ a {
   gap: 10px;
   width: 100%;
   max-width: 100%;
-}
-
-.project-modal-visit {
-  min-width: 0;
-  box-sizing: border-box;
 }
 
 @media (max-width: 600px) {

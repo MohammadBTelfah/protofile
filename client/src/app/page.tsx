@@ -21,9 +21,10 @@ export default function Home() {
         <Principles />
         <Experience />
         <Support />
-        <Footer />
-        <Navbar />
       </main>
+
+      <Footer />
+      <Navbar />
     </>
   );
 }

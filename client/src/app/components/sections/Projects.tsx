@@ -2,10 +2,13 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties } from "react";
+import Image from "next/image";
 import { ArrowUpRight, Box, ExternalLink, X, Globe } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 
 type ProjectImage = {
+  width: number;
+  height: number;
   src: string;
   alt: string;
 };
@@ -44,26 +47,38 @@ const projects: Project[] = [
     images: [
       {
         src: "/images/hero.png",
+        width: 4800,
+        height: 3000,
         alt: "Damanah AI-powered construction analysis platform",
       },
       {
         src: "/images/screen-1.png",
+        width: 2160,
+        height: 3840,
         alt: "Damanah construction analysis results",
       },
       {
         src: "/images/screen-3.png",
+        width: 2160,
+        height: 3840,
         alt: "Damanah project management interface",
       },
       {
         src: "/images/screen-4.png",
+        width: 2160,
+        height: 3840,
         alt: "Damanah construction progress tracking",
       },
       {
         src: "/images/screen-5.png",
+        width: 2160,
+        height: 3840,
         alt: "Damanah contractor matching interface",
       },
       {
         src: "/images/screen-6.png",
+        width: 2160,
+        height: 3840,
         alt: "Damanah user profile and settings",
       },
     ],
@@ -81,14 +96,20 @@ const projects: Project[] = [
     images: [
       {
         src: "/images/01-home-screen-01.webp",
+        width: 1440,
+        height: 860,
         alt: "Char & Stack homepage featuring the signature burger",
       },
       {
         src: "/images/01-home-screen-06.webp",
+        width: 1440,
+        height: 860,
         alt: "Char & Stack restaurant menu and burger selection",
       },
       {
         src: "/images/01-home-screen-12.webp",
+        width: 1440,
+        height: 860,
         alt: "Char & Stack website footer and restaurant information",
       },
     ],
@@ -117,18 +138,26 @@ const projects: Project[] = [
     images: [
       {
         src: "/images/qandeel-home.png",
+        width: 2880,
+        height: 1800,
         alt: "Qandeel homepage with warm colors and featured products",
       },
       {
         src: "/images/qandeel-products.png",
+        width: 2880,
+        height: 1800,
         alt: "Qandeel products page with categories and product filters",
       },
       {
         src: "/images/qandeel-mobile-home.png",
+        width: 1170,
+        height: 2532,
         alt: "Qandeel responsive mobile homepage",
       },
       {
         src: "/images/qandeel-mobile-products.png",
+        width: 1170,
+        height: 2532,
         alt: "Qandeel mobile shopping and product listing page",
       },
     ],
@@ -146,26 +175,38 @@ const projects: Project[] = [
     images: [
       {
         src: "/images/raqmu-home.png",
+        width: 3200,
+        height: 2200,
         alt: "RAQMU homepage showcasing Jordan",
       },
       {
         src: "/images/raqmu-mobile.png",
+        width: 3200,
+        height: 2200,
         alt: "RAQMU responsive mobile design",
       },
       {
         src: "/images/raqmu-booking.png",
+        width: 3200,
+        height: 2200,
         alt: "RAQMU trip booking interface",
       },
       {
         src: "/images/raqmu-food.png",
+        width: 3200,
+        height: 2200,
         alt: "RAQMU Jordanian food experiences",
       },
       {
         src: "/images/raqmu-destination.png",
+        width: 3200,
+        height: 2200,
         alt: "RAQMU destination page",
       },
       {
         src: "/images/raqmu-petra.png",
+        width: 3200,
+        height: 2200,
         alt: "RAQMU Petra destination",
       },
     ],
@@ -183,23 +224,40 @@ const projects: Project[] = [
     images: [
       {
         src: "/images/auriq-home.png",
+        width: 2880,
+        height: 1800,
         alt: "Auriq homepage with a modern e-commerce design",
       },
       {
         src: "/images/auriq-products.png",
+        width: 2880,
+        height: 1800,
         alt: "Auriq products page with product filters and grid",
       },
       {
         src: "/images/auriq-item.png",
+        width: 2880,
+        height: 1800,
         alt: "Auriq product details page",
       },
       {
         src: "/images/auriq-login.png",
+        width: 2880,
+        height: 1800,
         alt: "Auriq login and authentication page",
       },
     ],
   },
 ];
+
+// Intrinsic logo dimensions so next/image keeps the same layout.
+const logoSizes: Record<string, [number, number]> = {
+  "/images/d-logo.png": [1024, 1024],
+  "/images/char-stack-logo.png": [1072, 1072],
+  "/images/qandeel-logo.png": [800, 840],
+  "/images/raqmu-logo.png": [1024, 1024],
+  "/images/auriq-logo.png": [1760, 1778],
+};
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -229,7 +287,18 @@ export default function Projects() {
 
   const renderProjectIcon = (icon: string) => {
     if (icon.startsWith("/")) {
-      return <img src={icon} alt="" className="project-logo" />;
+      const [width, height] = logoSizes[icon] ?? [100, 100];
+
+      return (
+        <Image
+          src={icon}
+          alt=""
+          width={width}
+          height={height}
+          sizes="100px"
+          className="project-logo"
+        />
+      );
     }
 
     return icon;
@@ -338,7 +407,13 @@ export default function Projects() {
                 <div className="project-image-gallery">
                   {selectedProject.images.map((image, index) => (
                     <figure className="project-gallery-image" key={image.src}>
-                      <img src={image.src} alt={image.alt} loading="lazy" />
+                      <Image
+                        src={image.src}
+                        alt={image.alt}
+                        width={image.width}
+                        height={image.height}
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                      />
 
                       <figcaption className="project-image-number">
                         {String(index + 1).padStart(2, "0")}
