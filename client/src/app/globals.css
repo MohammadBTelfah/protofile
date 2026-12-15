@@ -119,8 +119,14 @@ a {
 }
 
 @media (max-width: 640px) {
+  /* Hidden visually but still the link's name for screen readers */
   .brand-text {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .brand-mark {
@@ -363,9 +369,9 @@ a {
 
 .spotify-eyebrow {
   color: #888888;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.2px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
 }
 
 .spotify-popup-header h3 {
@@ -857,7 +863,7 @@ a {
 
   font-family: Arial, Helvetica, sans-serif;
   font-size: clamp(48px, 5.5vw, 78px);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.08;
   letter-spacing: -0.045em;
 }
@@ -884,113 +890,49 @@ a {
 }
 
 
-/* =========================
-   FLOATING TAGS
-========================= */
 
-.about-tags {
-  position: absolute;
-  top: 0;
-  left: 24%;
 
-  width: 440px;
-  height: 160px;
 
-  pointer-events: none;
-  z-index: 2;
+
+
+
+/* About: verifiable numbers in a quiet row */
+
+.about-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 56px 0 0;
+
+  border-top: 1px solid rgba(23, 23, 23, 0.08);
 }
 
-.about-tag {
-  position: absolute;
-
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-
-  padding: 8px 18px;
-
-  border: 2px solid currentColor;
-  border-radius: 14px;
-
-  font-size: clamp(18px, 1.7vw, 28px);
-  font-weight: 600;
-  line-height: 1;
-
-  white-space: nowrap;
-
-  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.08);
-
-  animation: tag-float 4s ease-in-out infinite;
+.about-fact {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+  padding: 24px 24px 0 0;
 }
 
-
-/* Performance */
-
-.tag-performance {
-  top: -42px;
-  left: 120px;
-
-  color: #a500b5;
-  background: #f5d9ff;
-
-  transform: rotate(8deg);
+.about-fact dt {
+  color: #737373;
+  font-size: 14px;
 }
 
+.about-fact dd {
+  margin: 0;
 
-/* Mobile Development */
-
-.tag-mobile {
-  top: 8px;
-  left: -15px;
-
-  color: #b66b00;
-  background: #ffe7a8;
-
-  transform: rotate(-5deg);
-  animation-delay: 0.4s;
+  color: #171717;
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
 }
 
-
-/* UI / UX */
-
-.tag-ui {
-  top: 42px;
-  left: 190px;
-
-  color: #d60062;
-  background: #ffd3e6;
-
-  transform: rotate(7deg);
-  animation-delay: 0.8s;
-}
-
-
-/* Clean Code */
-
-.tag-code {
-  top: 65px;
-  left: 25px;
-
-  color: #438300;
-  background: #dcffb5;
-
-  transform: rotate(-4deg);
-  animation-delay: 1.2s;
-}
-
-
-/* =========================
-   ABOUT ANIMATIONS
-========================= */
-
-@keyframes tag-float {
-  0%,
-  100% {
-    translate: 0 0;
-  }
-
-  50% {
-    translate: 0 -7px;
+@media (max-width: 700px) {
+  .about-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 8px;
   }
 }
 
@@ -1004,9 +946,6 @@ a {
     padding: 100px 6%;
   }
 
-  .about-tags {
-    left: 18%;
-  }
 }
 
 @media (max-width: 768px) {
@@ -1118,36 +1057,10 @@ a {
     font-size: clamp(24px, 6.5vw, 38px);
   }
 
-  .about-tags {
-    position: relative;
-    top: auto;
-    left: auto;
 
-    width: 100%;
-    height: 180px;
 
-    margin-top: 35px;
-  }
 
-  .tag-performance {
-    top: 0;
-    left: 20%;
-  }
 
-  .tag-mobile {
-    top: 50px;
-    left: 0;
-  }
-
-  .tag-ui {
-    top: 95px;
-    left: 28%;
-  }
-
-  .tag-code {
-    top: 125px;
-    left: 0;
-  }
 }
 
 @media (max-width: 430px) {
@@ -1210,7 +1123,6 @@ a {
 .spotify-trigger,
 .hero-sound,
 .jordan-flag,
-.about-tag,
 .projects-grid-background {
     animation: none !important;
     transition: none !important;
@@ -1528,7 +1440,7 @@ a {
   margin: 0;
   color: #050505;
   font-size: clamp(4rem, 9vw, 8rem);
-  font-weight: 900;
+  font-weight: 700;
   line-height: 0.9;
   letter-spacing: -0.07em;
 }
@@ -1582,7 +1494,7 @@ a {
 
   color: #d5d5d5;
   font-size: 0.7rem;
-  font-weight: 800;
+  font-weight: 500;
 }
 
 .project-icon {
@@ -1610,7 +1522,7 @@ a {
 
   color: #111;
   font-size: 1.15rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .project-info p {
@@ -2242,7 +2154,7 @@ a {
   color: #050505;
   text-align: center;
   font-size: clamp(4rem, 8vw, 8rem);
-  font-weight: 900;
+  font-weight: 700;
   line-height: 0.9;
   letter-spacing: -0.07em;
 }
@@ -2261,67 +2173,75 @@ a {
   flex-direction: column;
   justify-content: space-between;
 
-  padding: 52px 46px;
+  padding: 40px;
 
-  border-radius: 28px;
+  background: #f4f4f5;
+  border: 1px solid rgba(23, 23, 23, 0.08);
+  border-radius: 20px;
   overflow: hidden;
 
-  color: #111;
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+  color: #171717;
+  transition: background-color 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .principle-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  background: #ededee;
 }
 
 /* Card positions */
 .principle-tech {
   grid-column: 1;
   grid-row: 1;
-  background: #a7d8f0;
 }
 
 .principle-responsive {
   grid-column: 2;
   grid-row: 1;
-  background: #aaa9d9;
 }
 
 .principle-ux {
   grid-column: 3;
   grid-row: 1 / span 2;
-  background: #b4dfca;
 }
 
 .principle-performance {
   grid-column: 1;
   grid-row: 2;
-  background: #ffffc9;
 }
 
 .principle-ui {
   grid-column: 2;
   grid-row: 2;
-  background: #f59a8a;
 }
 
 /* Icons */
-.principle-icon {
-  width: 52px;
-  height: 52px;
+.principle-icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
+
+  width: 48px;
+  height: 48px;
+
+  color: #525252;
+  background: #ffffff;
+  border: 1px solid rgba(23, 23, 23, 0.08);
+  border-radius: 12px;
+}
+
+.principle-icon {
+  width: 22px;
+  height: 22px;
 }
 
 /* Text */
 .principle-content h3 {
   margin: 0 0 34px;
 
-  color: #111;
-  font-size: clamp(2rem, 3vw, 3rem);
-  font-weight: 400;
+  color: #171717;
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  font-weight: 500;
   line-height: 1.1;
   letter-spacing: -0.04em;
 }
@@ -2330,8 +2250,8 @@ a {
   max-width: 620px;
   margin: 0;
 
-  color: rgba(0, 0, 0, 0.7);
-  font-size: 1.1rem;
+  color: #525252;
+  font-size: 1.05rem;
   line-height: 1.55;
 }
 
@@ -2389,9 +2309,9 @@ a {
     min-height: 300px;
   }
 
-  .principle-icon {
-    width: 42px;
-    height: 42px;
+  .principle-icon-box {
+    width: 44px;
+    height: 44px;
   }
 
   .principle-content h3 {
@@ -2426,7 +2346,7 @@ a {
   color: #050505;
   text-align: center;
   font-size: clamp(4rem, 9vw, 8rem);
-  font-weight: 900;
+  font-weight: 700;
   line-height: 0.9;
   letter-spacing: -0.07em;
 }
@@ -2547,7 +2467,7 @@ a {
 
   color: #111;
   font-size: 1.15rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .experience-logo {
@@ -2583,7 +2503,7 @@ a {
 
   color: #090909;
   font-size: clamp(2rem, 4vw, 3.2rem);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.04em;
 }
@@ -2654,7 +2574,7 @@ a {
 
   color: #075bb2;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 500;
 
   border: 2px solid #1681e8;
   border-radius: 100px;
@@ -2920,7 +2840,7 @@ a {
   margin: 0;
   color: #17171c;
   font-size: clamp(2.3rem, 4vw, 3.5rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.04em;
 }
@@ -2944,7 +2864,7 @@ a {
 
   color: #181818;
   font-size: 1.15rem;
-  font-weight: 700;
+  font-weight: 500;
   text-decoration: none;
 
   background: #ffdd00;
@@ -3005,7 +2925,7 @@ a {
 .gh-card strong {
   color: #17171c;
   font-size: clamp(1.25rem, 2.6vw, 2rem);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
@@ -3122,7 +3042,7 @@ a {
   margin-top: 26px;
 
   color: #17171c;
-  font-weight: 700;
+  font-weight: 500;
   border-bottom: 2px solid #ffdd00;
 }
 
@@ -3262,8 +3182,14 @@ a {
 
   color: #a5a5b0;
   font-size: clamp(1.4rem, 2.3vw, 2.1rem);
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: -0.04em;
+}
+
+/* Stack marquee: a quiet dot between tools */
+.footer-marquee:not(.footer-marquee-reverse) .marquee-content span::after {
+  content: "·";
+  margin-left: 14px;
 }
 
 .footer-marquee-reverse .marquee-track {
@@ -3542,9 +3468,9 @@ margin-bottom: 12px;
 
 color: #8d8d94;
 
-font-size: 0.7rem;
-font-weight: 700;
-letter-spacing: 0.25em;
+font-size: 0.875rem;
+font-weight: 500;
+letter-spacing: 0;
 }
 
 .navigation-overlay .navigation-overlay-title {
@@ -3553,7 +3479,7 @@ margin: 0;
 color: #ffffff;
 
 font-size: clamp(2.8rem, 8vw, 7rem);
-font-weight: 800;
+font-weight: 700;
 line-height: 1;
 letter-spacing: -0.06em;
 }
@@ -4056,45 +3982,8 @@ a {
     overflow-wrap: break-word;
   }
 
-  .about-tags {
-    position: relative;
-    inset: auto;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 12px 10px;
-    width: 100%;
-    height: auto;
-    min-height: 0;
-    margin: 12px 0 0;
-    padding: 8px 0 12px;
-    pointer-events: none;
-  }
 
-  .about-tag {
-    position: relative;
-    inset: auto;
-    display: inline-flex;
-    max-width: 100%;
-    padding: 9px 12px;
-    font-size: clamp(14px, 3.8vw, 19px);
-    line-height: 1.15;
-    white-space: normal;
-    text-align: center;
-    animation-duration: 5s;
-  }
 
-  .tag-performance,
-  .tag-mobile,
-  .tag-ui,
-  .tag-code {
-    top: auto;
-    right: auto;
-    bottom: auto;
-    left: auto;
-    transform: none;
-  }
 
   /* Sections */
   .terminal-section {
@@ -4395,10 +4284,6 @@ a {
     font-size: clamp(21px, 5.6vw, 27px);
   }
 
-  .about-tag {
-    font-size: 13px;
-    padding: 8px 10px;
-  }
 
 
 
@@ -4429,7 +4314,6 @@ a {
 @media (prefers-reduced-motion: reduce) {
   .terminal-grid,
   .projects-grid-background,
-  .about-tag,
   .marquee-track {
     animation: none !important;
   }
@@ -4507,7 +4391,7 @@ a {
   max-height: calc(100dvh - 40px);
   overflow-y: auto;
 
-  padding: 20px 59px 34px;
+  padding: 20px 32px 28px;
 
   background: #ffffff;
   border: 1px solid rgba(0, 0, 0, 0.06);
@@ -4586,7 +4470,7 @@ a {
 
   font-family: Arial, Helvetica, sans-serif;
   font-size: 22px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.5px;
 }
 
@@ -4601,33 +4485,21 @@ a {
   line-height: 1.48;
 }
 
-/* Action buttons */
-
-.talk-modal-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-
-  margin-top: 40px;
-}
-
-.talk-email-button,
 .talk-copy-button {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
 
-  width: 100%;
-  min-height: 51px;
+  min-height: 40px;
 
-  padding: 12px 18px;
+  padding: 8px 14px;
 
   border-radius: 8px;
 
   font-family: Arial, Helvetica, sans-serif;
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 500;
   text-align: center;
   text-decoration: none;
 
@@ -4640,18 +4512,170 @@ a {
     transform 0.2s ease;
 }
 
-/* Send email */
 
-.talk-email-button {
-  color: #ffffff;
-  background: #18181a;
-  border: 1px solid #18181a;
+
+/* Contact form */
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
 }
 
-.talk-email-button:hover {
+.contact-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.contact-field > span {
+  color: #525252;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.contact-field input,
+.contact-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+
+  color: #171717;
+  font: inherit;
+  font-size: 15px;
+
+  background: #ffffff;
+  border: 1px solid rgba(23, 23, 23, 0.14);
+  border-radius: 10px;
+
+  transition: border-color 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.contact-field input:hover,
+.contact-field textarea:hover {
+  border-color: rgba(23, 23, 23, 0.28);
+}
+
+.contact-field input:focus-visible,
+.contact-field textarea:focus-visible {
+  outline: 2px solid #171717;
+  outline-offset: 0;
+  border-color: transparent;
+}
+
+.contact-field [aria-invalid="true"] {
+  border-color: #c2410c;
+}
+
+.contact-field small,
+.contact-error {
+  margin: 0;
+  color: #c2410c;
+  font-size: 13px;
+}
+
+/* Visually hidden without an offset, so it can't create scroll in RTL */
+.contact-honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.contact-submit {
+  height: 44px;
+
   color: #ffffff;
-  background: #333333;
-  transform: translateY(-1px);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+
+  background: #171717;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+
+  transition: background-color 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-submit:hover {
+  background: #2e2e2e;
+}
+
+.contact-submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.contact-submit:focus-visible {
+  outline: 2px solid #171717;
+  outline-offset: 2px;
+}
+
+.contact-success {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 16px;
+
+  color: #171717;
+  background: #f4f4f5;
+  border-radius: 12px;
+}
+
+.contact-success p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.contact-success-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 28px;
+  height: 28px;
+
+  color: #ffffff;
+  background: #007a3d;
+  border-radius: 8px;
+}
+
+.talk-modal-alt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 20px;
+
+  color: #737373;
+  font-size: 14px;
+
+  border-top: 1px solid rgba(23, 23, 23, 0.08);
+}
+
+@media (max-width: 480px) {
+  .contact-row {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Copy email */
@@ -4673,18 +4697,6 @@ a {
   border-color: #b9e9ca;
 }
 
-/* Footer note */
-
-.talk-modal-footer {
-  margin: 38px 0 0;
-
-  color: #85858e;
-
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 1.4;
-}
 
 
 /* Project card logo */
@@ -4695,17 +4707,6 @@ a {
   object-fit: contain;
   display: block;
 }
-
-
-
-
-
-
-
-
-
-
-
 /* Mobile */
 
 
@@ -4714,7 +4715,6 @@ a {
 /* Keyboard focus */
 
 .talk-modal-close:focus-visible,
-.talk-email-button:focus-visible,
 .talk-copy-button:focus-visible {
   outline: 3px solid rgba(0, 122, 61, 0.35);
   outline-offset: 3px;
@@ -4758,21 +4758,11 @@ a {
     line-height: 1.55;
   }
 
-  .talk-modal-actions {
-    margin-top: 30px;
-    gap: 9px;
-  }
-
-  .talk-email-button,
-  .talk-copy-button {
+.talk-copy-button {
     min-height: 49px;
     font-size: 14px;
   }
 
-  .talk-modal-footer {
-    margin-top: 28px;
-    font-size: 13px;
-  }
 }
 
 /* Very small phones */
@@ -4787,9 +4777,6 @@ a {
     font-size: 14px;
   }
 
-  .talk-modal-footer {
-    font-size: 12px;
-  }
 }
 
 /* Respect reduced-motion preference */
@@ -4799,26 +4786,117 @@ a {
   .talk-modal {
     animation: none;
   }
-
-  .talk-modal-close,
-  .talk-email-button,
-  .talk-copy-button {
+.talk-modal-close,
+.talk-copy-button {
     transition: none;
   }
 }
 
 
+/* =========================
+   LANGUAGE SWITCH
+========================= */
 
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 12px;
 
+  color: #525252;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
 
+  border: 1px solid rgba(23, 23, 23, 0.12);
+  border-radius: 10px;
 
+  transition:
+    color 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
 
+.lang-switch:hover {
+  color: #171717;
+  background: #f4f4f5;
+}
 
+.lang-switch:focus-visible {
+  outline: 2px solid #171717;
+  outline-offset: 2px;
+}
 
+.lang-switch:lang(ar) {
+  font-family: var(--font-arabic), Arial, sans-serif;
+}
 
+/* =========================
+   ARABIC (RTL)
+========================= */
 
+/* Arabic text uses IBM Plex Sans Arabic; code and the Latin hero keep their fonts. */
+html[lang="ar"] body,
+html[lang="ar"]
+  body
+  :not(.hero, .hero *, .terminal-section, .terminal-section *, .pm-position, .pm-details dd, .pm-counter, .lang-switch) {
+  font-family: var(--font-arabic), Arial, sans-serif;
+}
 
+/* The hero name and the terminal stay left-to-right. */
+html[dir="rtl"] .hero,
+html[dir="rtl"] .terminal-section {
+  direction: ltr;
+}
 
+/* Arabic terminal: the window chrome and the command stay left-to-right,
+   the login line and the typed quote read right-to-left. */
+html[lang="ar"] :is(.terminal-login, .terminal-output, .terminal-title) {
+  direction: rtl;
+  text-align: right;
+  font-family: var(--font-arabic), Arial, sans-serif;
+}
 
+html[lang="ar"] .terminal-title {
+  text-align: center;
+}
 
+/* Arrows point the other way in right-to-left reading. */
+html[dir="rtl"] :is(.lucide-arrow-left, .lucide-arrow-right, .lucide-arrow-up-right, .lucide-chevron-left, .lucide-chevron-right) {
+  transform: scaleX(-1);
+}
 
+/* Counters and repo names read left-to-right in any language. */
+.pm-counter,
+.pm-details dd {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Arabic hero name: Arabic display font, no negative tracking (it would
+   pull the joined letters apart), and room for letters that drop below. */
+html[lang="ar"] .hero-name,
+html[lang="ar"] .hero-surname {
+  font-family: var(--font-arabic), Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+/* Arabic letters reach further below the line than Latin capitals, so
+   section headings need a taller line box or the mask cuts them off. */
+html[lang="ar"] :is(.projects-heading h2, .principles-title, .experience-heading, .support-heading h2) {
+  line-height: 1.45;
+}
+
+/* Tight Latin tracking does not suit Arabic letters. */
+html[lang="ar"] :is(h1, h2, h3, .about-title, .about-intro, .about-description) {
+  letter-spacing: 0;
+}
+
+@media (max-width: 640px) {
+  .lang-switch {
+    height: 32px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+}

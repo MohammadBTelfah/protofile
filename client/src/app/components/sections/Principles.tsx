@@ -5,65 +5,41 @@ import {
   Rocket,
   BadgeCheck,
 } from "lucide-react";
+import { dictionaries, type Locale } from "../../lib/i18n";
 
 const principles = [
-  {
-    title: "Latest Tech",
-    description:
-      "Current frameworks and libraries, kept up to date in every project.",
-    icon: Crown,
-    className: "principle-tech",
-  },
-  {
-    title: "Responsiveness",
-    description:
-      "Layouts that work on phones, tablets and desktops alike.",
-    icon: PanelsTopLeft,
-    className: "principle-responsive",
-  },
-  {
-    title: "Beautiful UX",
-    description:
-      "Interfaces that balance a distinct look with ease of use.",
-    icon: Shapes,
-    className: "principle-ux",
-  },
-  {
-    title: "Performance",
-    description:
-      "Fast page loads and smooth interactions, even on slower devices.",
-    icon: Rocket,
-    className: "principle-performance",
-  },
-  {
-    title: "Beautiful UI",
-    description:
-      "Clear, consistent visuals that make every screen easy to read.",
-    icon: BadgeCheck,
-    className: "principle-ui",
-  },
-];
+  { key: "tech", icon: Crown, className: "principle-tech" },
+  { key: "responsive", icon: PanelsTopLeft, className: "principle-responsive" },
+  { key: "ux", icon: Shapes, className: "principle-ux" },
+  { key: "performance", icon: Rocket, className: "principle-performance" },
+  { key: "ui", icon: BadgeCheck, className: "principle-ui" },
+] as const;
 
-export default function Principles() {
+export default function Principles({ locale }: { locale: Locale }) {
+  const t = dictionaries[locale].principles;
+
   return (
     <section className="principles-section" id="principles">
       <div className="principles-container">
-        <h2 className="principles-title">Principles</h2>
+        <h2 className="principles-title">{t.title}</h2>
 
         <div className="principles-grid">
           {principles.map((principle) => {
             const Icon = principle.icon;
+            const [title, description] = t.items[principle.key];
 
             return (
               <article
-                key={principle.title}
+                key={principle.key}
                 className={`principle-card ${principle.className}`}
               >
-                <Icon className="principle-icon" strokeWidth={2} />
+                <span className="principle-icon-box">
+                  <Icon className="principle-icon" strokeWidth={1.5} aria-hidden="true" />
+                </span>
 
                 <div className="principle-content">
-                  <h3>{principle.title}</h3>
-                  <p>{principle.description}</p>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
                 </div>
               </article>
             );

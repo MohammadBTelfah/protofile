@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 import type { GitHubStats as Stats } from "../../lib/github";
 import { gsap, useGSAP } from "../../lib/gsap";
+import { dateLocale, dictionaries, type Locale } from "../../lib/i18n";
 
 const languageColors: Record<string, string> = {
   TypeScript: "#3178c6",
@@ -26,23 +27,24 @@ const colorFor = (language: string | null) =>
   (language && languageColors[language]) || "#9b9ba5";
 
 // Fixed locale + UTC so server and client render the same text.
-const formatDate = (iso: string) =>
-  new Intl.DateTimeFormat("en-US", {
+const formatDate = (iso: string, locale: Locale) =>
+  new Intl.DateTimeFormat(dateLocale[locale], {
     month: "short",
     day: "numeric",
     timeZone: "UTC",
   }).format(new Date(iso));
 
-export default function GitHubStats({ stats }: { stats: Stats }) {
+export default function GitHubStats({ stats, locale }: { stats: Stats; locale: Locale }) {
   const root = useRef<HTMLDivElement>(null);
+  const t = dictionaries[locale].github;
 
   const cards = [
-    { label: "Public repos", value: stats.publicRepos, count: true },
-    { label: "Languages used", value: stats.languageCount, count: true },
-    { label: "On GitHub since", value: stats.memberSince, count: false },
+    { label: t.repos, value: stats.publicRepos, count: true },
+    { label: t.languages, value: stats.languageCount, count: true },
+    { label: t.since, value: stats.memberSince, count: false },
     {
-      label: "Last push",
-      value: stats.lastPushAt ? formatDate(stats.lastPushAt) : "—",
+      label: t.lastPush,
+      value: stats.lastPushAt ? formatDate(stats.lastPushAt, locale) : "—",
       count: false,
     },
   ];
@@ -105,7 +107,7 @@ export default function GitHubStats({ stats }: { stats: Stats }) {
     <div className="github-stats" ref={root}>
       <div className="gh-header">
         <FaGithub size={22} />
-        <span>Live from GitHub</span>
+        <span>{t.live}</span>
       </div>
 
       <div className="gh-cards">
@@ -157,7 +159,7 @@ export default function GitHubStats({ stats }: { stats: Stats }) {
 
       {stats.recentRepos.length > 0 && (
         <div className="gh-recent">
-          <span className="gh-recent-title">Recently active</span>
+          <span className="gh-recent-title">{t.recent}</span>
 
           {stats.recentRepos.map((repo) => (
             <a
@@ -173,7 +175,7 @@ export default function GitHubStats({ stats }: { stats: Stats }) {
               />
               <strong>{repo.name}</strong>
               <span className="gh-repo-lang">{repo.language ?? "—"}</span>
-              <time dateTime={repo.pushedAt}>{formatDate(repo.pushedAt)}</time>
+              <time dateTime={repo.pushedAt}>{formatDate(repo.pushedAt, locale)}</time>
               <ArrowUpRight size={16} />
             </a>
           ))}
@@ -186,7 +188,7 @@ export default function GitHubStats({ stats }: { stats: Stats }) {
         rel="noopener noreferrer"
         className="gh-profile-link"
       >
-        View full profile on GitHub
+        {t.profile}
         <ArrowUpRight size={16} />
       </a>
     </div>

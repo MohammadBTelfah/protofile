@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { dateLocale, type Locale } from "../../lib/i18n";
 
-export default function LiveClock() {
+export default function LiveClock({ locale }: { locale: Locale }) {
   const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
@@ -19,7 +20,7 @@ export default function LiveClock() {
     return <div className="live-clock">--:--</div>;
   }
 
-  const time = new Intl.DateTimeFormat("en-US", {
+  const time = new Intl.DateTimeFormat(dateLocale[locale], {
     hour: "2-digit",
     minute: "2-digit",
     hour12: true,
@@ -29,7 +30,7 @@ export default function LiveClock() {
   const minute = time.find((p) => p.type === "minute")?.value;
   const period = time.find((p) => p.type === "dayPeriod")?.value;
 
-  const date = new Intl.DateTimeFormat("en-US", {
+  const date = new Intl.DateTimeFormat(dateLocale[locale], {
     month: "long",
     day: "numeric",
   }).format(now);

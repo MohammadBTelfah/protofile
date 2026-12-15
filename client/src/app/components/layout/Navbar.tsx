@@ -4,17 +4,21 @@
 import { useEffect, useState } from "react";
 import { House, MessageCircle } from "lucide-react";
 import { getLenis, setScrollLocked } from "./SmoothScroll";
+import ContactForm from "../ui/ContactForm";
+import { dictionaries, type Locale } from "../../lib/i18n";
 
 const EMAIL = "Telfahmohammad2003@gmail.com";
 
 const NAV_LINKS = [
-  { id: "projects", label: "Projects" },
-  { id: "experience", label: "Experience" },
-  { id: "principles", label: "Principles" },
-  { id: "support", label: "Buy Coffee" },
-];
+  { id: "projects" },
+  { id: "experience" },
+  { id: "principles" },
+  { id: "support" },
+] as const;
 
-export default function Navbar() {
+export default function Navbar({ locale }: { locale: Locale }) {
+  const t = dictionaries[locale].nav;
+  const talk = dictionaries[locale].talk;
   const [isNavigating, setIsNavigating] = useState(false);
   const [isLeaving, setIsLeaving] = useState(false);
   const [sectionName, setSectionName] = useState("");
@@ -51,7 +55,7 @@ export default function Navbar() {
 
     if (!section) return;
 
-    setSectionName(label.toUpperCase());
+    setSectionName(label);
     setIsNavigating(true);
 
     requestAnimationFrame(() => {
@@ -129,7 +133,7 @@ export default function Navbar() {
       textarea.remove();
 
       if (!copied) {
-        window.prompt("Copy this email:", EMAIL);
+        window.prompt(talk.copyPrompt, EMAIL);
         return;
       }
     }
@@ -143,12 +147,12 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="floating-navbar" aria-label="Sections">
+      <nav className="floating-navbar" aria-label={t.sections}>
         <button
           type="button"
           className="navbar-home"
-          onClick={() => handleNavigation("home", "Home")}
-          aria-label="Go to home"
+          onClick={() => handleNavigation("home", t.homeLabel)}
+          aria-label={t.home}
         >
           <House size={18} strokeWidth={1.5} aria-hidden="true" />
         </button>
@@ -159,9 +163,9 @@ export default function Navbar() {
               key={link.id}
               type="button"
               aria-current={activeId === link.id ? "true" : undefined}
-              onClick={() => handleNavigation(link.id, link.label)}
+              onClick={() => handleNavigation(link.id, t.links[link.id])}
             >
-              {link.label}
+              {t.links[link.id]}
             </button>
           ))}
         </div>
@@ -169,12 +173,13 @@ export default function Navbar() {
         <button
           type="button"
           className="navbar-talk"
+          aria-label={t.talk}
           onClick={() => {
             setIsCopied(false);
             setIsTalkOpen(true);
           }}
         >
-          <span className="navbar-talk-label">Let&apos;s talk</span>
+          <span className="navbar-talk-label">{t.talk}</span>
           <MessageCircle size={18} strokeWidth={1.5} aria-hidden="true" />
         </button>
       </nav>
@@ -189,7 +194,7 @@ export default function Navbar() {
         >
           <div className="navigation-overlay-content">
             <span className="navigation-eyebrow">
-              NAVIGATING TO
+              {t.navigatingTo}
             </span>
 
             <p className="navigation-overlay-title">{sectionName}</p>
@@ -225,30 +230,22 @@ export default function Navbar() {
               type="button"
               className="talk-modal-close"
               onClick={() => setIsTalkOpen(false)}
-              aria-label="Close dialog"
+              aria-label={talk.close}
             >
               ×
             </button>
 
             <div className="talk-modal-content">
-              <h2 id="talk-modal-title">Let&apos;s Talk</h2>
+              <h2 id="talk-modal-title">{talk.title}</h2>
 
               <p className="talk-modal-description">
-                Please use emailing only regarding services, works,
-                potential offers or professional talk. Kindly use
-                other social media handles for other queries or
-                chatting. Thank you.
+                {talk.description}
               </p>
 
-              <div className="talk-modal-actions">
-                <a
-                  className="talk-email-button"
-                  href={`mailto:${EMAIL}?subject=${encodeURIComponent(
-                    "Professional Inquiry"
-                  )}`}
-                >
-                  Yes, I&apos;ll send an email
-                </a>
+              <ContactForm locale={locale} />
+
+              <div className="talk-modal-alt">
+                <span>{talk.preferEmail}</span>
 
                 <button
                   type="button"
@@ -257,20 +254,10 @@ export default function Navbar() {
                   }`}
                   onClick={handleCopyEmail}
                 >
-                  {isCopied ? (
-                    <>
-                      <span>✓</span> Email copied!
-                    </>
-                  ) : (
-                    "Let me copy the email"
-                  )}
+                  {isCopied ? talk.copied : talk.copy}
                 </button>
               </div>
 
-              <p className="talk-modal-footer">
-                I also don&apos;t like mailto links but I had to use it
-                here to avoid spam bots.
-              </p>
             </div>
           </div>
         </div>

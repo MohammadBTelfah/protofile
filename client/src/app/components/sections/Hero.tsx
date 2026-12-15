@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP } from "../../lib/gsap";
+import type { Locale } from "../../lib/i18n";
 
 const techPaths = [
   {
@@ -57,10 +58,28 @@ function JordanFlag() {
 // كل حرف بأربع طبقات، كل طبقة إلها أنيميشن لحالها حتى ما يتعارضوا:
 // slot = تفرّق الحروف مع السكرول، mask = المغناطيس مع الماوس،
 // rise = طلوع الحرف وقت التحميل، hero-letter = تأثير الـ hover بالـ CSS
-function HoverLetters({ text }: { text: string }) {
+// Arabic letters that never join the letter after them.
+const NON_JOINING = new Set(Array.from("اأإآدذرزوؤةء"));
+const ZWJ = "‍";
+
+// Each Arabic letter sits in its own span, which would break the joined
+// script. Zero-width joiners on each side make every span keep the shape
+// it has inside the word (initial, medial or final).
+function shapeArabic(letters: string[]) {
+  return letters.map((letter, index) => {
+    const joinsBefore = index > 0 && !NON_JOINING.has(letters[index - 1]);
+    const joinsAfter = index < letters.length - 1 && !NON_JOINING.has(letter);
+    return (joinsBefore ? ZWJ : "") + letter + (joinsAfter ? ZWJ : "");
+  });
+}
+
+function HoverLetters({ text, arabic = false }: { text: string; arabic?: boolean }) {
+  const letters = Array.from(text);
+  const shaped = arabic ? shapeArabic(letters) : letters;
+
   return (
     <>
-      {Array.from(text).map((letter, index) => (
+      {shaped.map((letter, index) => (
         <span
           key={`${letter}-${index}`}
           className="hero-letter-slot"
@@ -82,7 +101,14 @@ function HoverLetters({ text }: { text: string }) {
 const MAGNET_RADIUS = 170;
 const MAGNET_STRENGTH = 0.35;
 
-export default function Hero() {
+const NAME = {
+  en: { first: "MOHAMMAD", last: "TELFAH", firstLabel: "Mohammad", lastLabel: "Telfah" },
+  ar: { first: "محمد", last: "طلفاح", firstLabel: "محمد", lastLabel: "طلفاح" },
+};
+
+export default function Hero({ locale }: { locale: Locale }) {
+  const name = NAME[locale];
+  const arabic = locale === "ar";
   const heroRef = useRef<HTMLElement>(null);
   const nameRef = useRef<HTMLDivElement>(null);
 
@@ -121,7 +147,7 @@ export default function Hero() {
                 duration: 0.8,
                 scrambleText: {
                   text: letter.dataset.letter ?? "",
-                  chars: "ABCDEFGHJKLMNOPQRSTUVWXYZ#%&",
+                  chars: arabic ? "ابتثجحخسشصضطظعغفقكلمنهي" : "ABCDEFGHJKLMNOPQRSTUVWXYZ#%&",
                   speed: 0.6,
                 },
                 ease: "none",
@@ -266,12 +292,12 @@ export default function Hero() {
         </div>
 
         <div ref={nameRef} className="hero-name-group">
-          <h1 className="hero-name" id="hero-first" aria-label="Mohammad">
-            <HoverLetters text="MOHAMMAD" />
+          <h1 className="hero-name" id="hero-first" aria-label={name.firstLabel} dir={arabic ? "rtl" : "ltr"}>
+            <HoverLetters text={name.first} arabic={arabic} />
           </h1>
 
-          <h2 className="hero-surname" id="hero-last" aria-label="Telfah">
-            <HoverLetters text="TELFAH" />
+          <h2 className="hero-surname" id="hero-last" aria-label={name.lastLabel} dir={arabic ? "rtl" : "ltr"}>
+            <HoverLetters text={name.last} arabic={arabic} />
           </h2>
         </div>
       </div>

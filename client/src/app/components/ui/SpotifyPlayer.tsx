@@ -8,6 +8,7 @@ import {
   FaGuitar,
   FaHeadphones,
 } from "react-icons/fa6";
+import { dictionaries, type Locale } from "../../lib/i18n";
 
 const tracks = [
   {
@@ -30,7 +31,8 @@ const tracks = [
   },
 ];
 
-export default function SpotifyPlayer() {
+export default function SpotifyPlayer({ locale }: { locale: Locale }) {
+  const t = dictionaries[locale].spotify;
   const [isOpen, setIsOpen] = useState(false);
   const [selectedTrack, setSelectedTrack] = useState(0);
   // Load the embed only after the popup is first opened, then keep it
@@ -49,7 +51,7 @@ export default function SpotifyPlayer() {
           setIsOpen((value) => !value);
           setHasOpened(true);
         }}
-        aria-label="Open Spotify player"
+        aria-label={t.open}
         title="Spotify"
         aria-expanded={isOpen}
       >
@@ -78,16 +80,16 @@ export default function SpotifyPlayer() {
         <div className="spotify-popup-header">
           <div>
             <span className="spotify-eyebrow">
-              NOW PLAYING
+              {t.nowPlaying}
             </span>
-            <h3>Change Track</h3>
+            <h3>{t.change}</h3>
           </div>
 
           <button
             type="button"
             className="spotify-close"
             onClick={() => setIsOpen(false)}
-            aria-label="Close Spotify"
+            aria-label={t.close}
           >
             ×
           </button>
@@ -127,7 +129,7 @@ export default function SpotifyPlayer() {
 
         <div className="spotify-section-title">
           <FaSpotify size={21} />
-          <span>Top on Spotify</span>
+          <span>{t.top}</span>
         </div>
 
         {/* Current Track */}
@@ -144,7 +146,7 @@ export default function SpotifyPlayer() {
             <iframe
               key={currentTrack.id}
               src={`https://open.spotify.com/embed/track/${currentTrack.id}`}
-              title={`${currentTrack.title} by ${currentTrack.artist} on Spotify`}
+              title={t.trackTitle(currentTrack.title, currentTrack.artist)}
               width="100%"
               height="152"
               loading="lazy"
@@ -160,7 +162,7 @@ export default function SpotifyPlayer() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Listen on Spotify ↗
+          {t.listen}
         </a>
       </div>
     </div>

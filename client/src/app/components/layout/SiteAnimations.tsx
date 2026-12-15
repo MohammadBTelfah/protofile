@@ -52,8 +52,11 @@ export default function SiteAnimations() {
           scrollTrigger: { trigger: ".about-section", start: "top 75%" },
         });
 
+        // aria "none": the words stay readable as normal text, and no
+        // aria-label lands on the <p> (not allowed there).
         const aboutText = SplitText.create(".about-title, .about-description", {
           type: "words",
+          aria: "none",
         });
         splits.push(aboutText);
 
@@ -73,13 +76,14 @@ export default function SiteAnimations() {
           }
         );
 
-        gsap.from(".about-tags", {
+        gsap.from(".about-fact", {
           y: 50,
           opacity: 0,
           duration: 0.9,
-          ease: "back.out(1.6)",
+          stagger: 0.08,
+          ease: "power3.out",
           clearProps: CLEAR,
-          scrollTrigger: { trigger: ".about-tags", start: "top 85%" },
+          scrollTrigger: { trigger: ".about-facts", start: "top 85%" },
         });
 
         // Terminal window tilts up into place.
@@ -97,18 +101,21 @@ export default function SiteAnimations() {
         });
 
         // Big section headings: characters rise from behind a mask.
+        // Arabic letters join, so Arabic headings split by word instead.
+        const byWord = document.documentElement.lang === "ar";
+
         gsap.utils
           .toArray<HTMLElement>(
             ".projects-heading h2, .principles-title, .experience-heading, .support-heading h2"
           )
           .forEach((heading) => {
             const split = SplitText.create(heading, {
-              type: "chars",
-              mask: "chars",
+              type: byWord ? "words" : "chars",
+              mask: byWord ? "words" : "chars",
             });
             splits.push(split);
 
-            gsap.from(split.chars, {
+            gsap.from(byWord ? split.words : split.chars, {
               yPercent: 110,
               duration: 0.8,
               ease: "expo.out",

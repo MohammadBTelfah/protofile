@@ -2,20 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Moon } from "lucide-react";
+import { dateLocale, dictionaries, type Locale } from "../../lib/i18n";
 
-const quote =
-  "Perfection may not be attainable, but if we chase perfection, we can catch excellence.";
-
-const getLoginTime = () => {
+const getLoginTime = (locale: Locale) => {
   const now = new Date();
 
-  const formattedDate = now.toLocaleDateString("en-US", {
+  const formattedDate = now.toLocaleDateString(dateLocale[locale], {
     weekday: "short",
     month: "short",
     day: "numeric",
   });
 
-  const formattedTime = now.toLocaleTimeString("en-US", {
+  const formattedTime = now.toLocaleTimeString(dateLocale[locale], {
     hour: "2-digit",
     minute: "2-digit",
     second: "2-digit",
@@ -25,9 +23,11 @@ const getLoginTime = () => {
   return `${formattedDate} ${formattedTime}`;
 };
 
-export default function Terminal() {
+export default function Terminal({ locale }: { locale: Locale }) {
+  const t = dictionaries[locale].terminal;
+  const quote = t.quote;
   const [displayedText, setDisplayedText] = useState("");
-  const [loginTime, setLoginTime] = useState("Loading...");
+  const [loginTime, setLoginTime] = useState(t.loading);
   const [hasEntered, setHasEntered] = useState(false);
 
   const terminalRef = useRef<HTMLDivElement>(null);
@@ -41,7 +41,7 @@ export default function Terminal() {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setLoginTime(getLoginTime());
+          setLoginTime(getLoginTime(locale));
           setHasEntered(true);
 
           observer.disconnect();
@@ -55,7 +55,7 @@ export default function Terminal() {
     observer.observe(terminal);
 
     return () => observer.disconnect();
-  }, []);
+  }, [locale]);
 
   // بدء الكتابة عند الوصول للتيرمنال
   useEffect(() => {
@@ -74,7 +74,7 @@ export default function Terminal() {
     }, 35);
 
     return () => clearInterval(typing);
-  }, [hasEntered]);
+  }, [hasEntered, quote]);
 
   return (
     <section className="terminal-section">
@@ -89,15 +89,15 @@ export default function Terminal() {
             <span className="terminal-dot green" />
           </div>
 
-          <span className="terminal-title">Terminal</span>
+          <span className="terminal-title">{t.title}</span>
 
           <Moon size={18} className="terminal-moon" />
         </div>
 
         <div className="terminal-body">
-          <p className="terminal-login">Last login: {loginTime} on website</p>
+          <p className="terminal-login">{t.login(loginTime)}</p>
 
-          <p className="terminal-command">
+          <p className="terminal-command" dir="ltr">
             <span className="terminal-user">user@machine:~$</span>{" "}
             <span className="terminal-fortune">
               fortune MohammadTelfah.fortune

@@ -156,7 +156,12 @@ export async function getGitHubStats(): Promise<GitHubStats | null> {
   } catch (error) {
     // Retry soon instead of caching the failure for hours.
     cacheLife("minutes");
-    console.error("Failed to load GitHub stats:", error);
+    // Expected when the API is rate limited: the section hides itself, so a
+    // warning is enough (console.error would open the Next.js dev overlay).
+    console.warn(
+      "GitHub stats unavailable:",
+      error instanceof Error ? error.message : error
+    );
     return null;
   }
 }

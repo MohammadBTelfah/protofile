@@ -8,6 +8,7 @@ import {
 
 import LiveClock from "../ui/LiveClock";
 import SpotifyPlayer from "../ui/SpotifyPlayer";
+import { dictionaries, homePath, type Locale } from "../../lib/i18n";
 
 const socials = [
   {
@@ -32,23 +33,36 @@ const socials = [
   },
 ];
 
-export default function Header() {
+export default function Header({ locale }: { locale: Locale }) {
+  const t = dictionaries[locale].header;
+  const otherLocale: Locale = locale === "ar" ? "en" : "ar";
+
   return (
     <header className="site-header">
-      <a href="#home" className="brand" aria-label="Mohammad Telfah, back to top">
+      <a href="#home" className="brand">
         <span className="brand-mark" aria-hidden="true">
           MT
         </span>
 
-        <span className="brand-text" aria-hidden="true">
-          <span className="brand-name">Mohammad Telfah</span>
-          <span className="brand-role">Full-stack developer</span>
+        <span className="brand-text">
+          <span className="brand-name">{t.name}</span>
+          <span className="brand-role">{t.role}</span>
         </span>
       </a>
 
       <div className="header-right">
+        <a
+          href={homePath[otherLocale]}
+          className="lang-switch"
+          lang={otherLocale}
+          hrefLang={otherLocale}
+          aria-label={t.switchAria}
+        >
+          {t.switchLabel}
+        </a>
+
         <div className="social-links">
-          <SpotifyPlayer />
+          <SpotifyPlayer locale={locale} />
 
           {socials.map(({ icon: Icon, label, href }) => (
             <a
@@ -73,7 +87,7 @@ export default function Header() {
           ))}
         </div>
 
-        <LiveClock />
+        <LiveClock locale={locale} />
       </div>
     </header>
   );
