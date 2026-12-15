@@ -69,7 +69,11 @@ async function githubJson(url: string): Promise<unknown> {
     headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   }
 
-  const response = await fetch(url, { headers });
+  const response = await fetch(url, {
+    headers,
+    // A slow API must not hold up the page; the section hides on failure.
+    signal: AbortSignal.timeout(8000),
+  });
 
   if (!response.ok) {
     throw new Error(`GitHub API ${response.status} for ${url}`);

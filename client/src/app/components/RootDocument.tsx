@@ -1,22 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
 import SmoothScroll from "./layout/SmoothScroll";
 import { dictionaries, homePath, type Locale } from "../lib/i18n";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-});
-
-const plexArabic = IBM_Plex_Sans_Arabic({
-  variable: "--font-arabic",
-  subsets: ["arabic"],
-  weight: ["400", "500", "600", "700"],
 });
 
 import { SITE_URL } from "../lib/site";
@@ -57,16 +46,19 @@ const THEME_SCRIPT = `try{var t=localStorage.getItem("theme");if(t!=="light"&&t!
 // The <html> shell used by both root layouts.
 export default function RootDocument({
   locale,
+  fontClass,
   children,
 }: {
   locale: Locale;
+  // The Arabic font variable, from the layout (preloaded on Arabic pages only).
+  fontClass: string;
   children: React.ReactNode;
 }) {
   return (
     <html
       lang={locale}
       dir={locale === "ar" ? "rtl" : "ltr"}
-      className={`${geistSans.variable} ${geistMono.variable} ${plexArabic.variable} h-full antialiased`}
+      className={`${geistMono.variable} ${fontClass} h-full antialiased`}
       // The theme script sets data-theme before React hydrates.
       suppressHydrationWarning
     >

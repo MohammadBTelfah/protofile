@@ -3,7 +3,10 @@
 
 import { useState, type CSSProperties } from "react";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
-import ProjectModal from "../ui/ProjectModal";
+import dynamic from "next/dynamic";
+
+// Loaded on the first click, not with the page.
+const ProjectModal = dynamic(() => import("../ui/ProjectModal"));
 import ProjectIcon from "../ui/ProjectIcon";
 import { projects as allProjects, localizeProject } from "../../lib/projects";
 import { dictionaries, type Locale } from "../../lib/i18n";
