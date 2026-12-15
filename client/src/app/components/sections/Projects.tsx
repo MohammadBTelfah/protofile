@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState, type CSSProperties } from "react";
@@ -17,6 +18,7 @@ type Project = {
   description: string;
   link: string;
   liveLink?: string;
+  liveDemo?: string;
   images?: ProjectImage[];
 };
 
@@ -63,18 +65,33 @@ const projects: Project[] = [
       {
         src: "/images/screen-6.png",
         alt: "Damanah user profile and settings",
-      }
+      },
     ],
   },
   {
     id: 3,
-    icon: "🍽️",
-    title: "Restaurant Website",
-    shortDescription: "A modern website designed for a restaurant.",
+    icon: "/images/char-stack-logo.png",
+    title: "Char & Stack",
+    shortDescription:
+      "Modern bilingual restaurant website with an online ordering experience.",
     description:
-      "A restaurant website project designed to present the restaurant, its menu, and its services in a clean and user-friendly way.",
-    link: "https://github.com/MohammadBTelfah/resturant-website",
-    images: [],
+      "A modern restaurant website designed to showcase Char & Stack's brand, menu, and dining experience. Features an interactive homepage, menu browsing, branch information, franchise section, contact details, Arabic language support, and online ordering. Built with a premium visual identity and responsive layouts for desktop and mobile devices.",
+    link: "https://github.com/MohammadBTelfah/char_and_stack",
+    liveLink: "https://char-and-stack.vercel.app/",
+    images: [
+      {
+        src: "/images/01-home-screen-01.webp",
+        alt: "Char & Stack homepage featuring the signature burger",
+      },
+      {
+        src: "/images/01-home-screen-06.webp",
+        alt: "Char & Stack restaurant menu and burger selection",
+      },
+      {
+        src: "/images/01-home-screen-12.webp",
+        alt: "Char & Stack website footer and restaurant information",
+      },
+    ],
   },
   {
     id: 4,
@@ -95,7 +112,7 @@ const projects: Project[] = [
       "A modern e-commerce store for technology and everyday essentials.",
     description:
       "Qandeel is a modern e-commerce website designed to provide a smooth and enjoyable online shopping experience. The project features a warm, elegant visual identity, responsive layouts for desktop and mobile, product categories, search and sorting functionality, product cards with ratings and stock information, and a clean product browsing experience. The design combines a cozy aesthetic with a practical shopping interface.",
-    link: "https://github.com/MohammadBTelfah/auriq",
+    link: "https://github.com/MohammadBTelfah/TalafhaStore",
     liveLink: "https://qandeel-virid.vercel.app/",
     images: [
       {
