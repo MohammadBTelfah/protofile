@@ -2,10 +2,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { House } from "lucide-react";
+import { House, MessageCircle } from "lucide-react";
 import { getLenis, setScrollLocked } from "./SmoothScroll";
 
 const EMAIL = "Telfahmohammad2003@gmail.com";
+
+const NAV_LINKS = [
+  { id: "projects", label: "Projects" },
+  { id: "experience", label: "Experience" },
+  { id: "principles", label: "Principles" },
+  { id: "support", label: "Buy Coffee" },
+];
 
 export default function Navbar() {
   const [isNavigating, setIsNavigating] = useState(false);
@@ -14,6 +21,27 @@ export default function Navbar() {
 
   const [isTalkOpen, setIsTalkOpen] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
+  const [activeId, setActiveId] = useState<string | null>(null);
+
+  // Highlight the link of the section that sits in the middle of the screen.
+  useEffect(() => {
+    const sections = NAV_LINKS.map((link) => document.getElementById(link.id)).filter(
+      (section): section is HTMLElement => section !== null,
+    );
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActiveId(entry.target.id);
+          else setActiveId((current) => (current === entry.target.id ? null : current));
+        }
+      },
+      { rootMargin: "-50% 0px -50% 0px" },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   // Navigation
   const handleNavigation = (id: string, label: string) => {
@@ -115,7 +143,7 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="floating-navbar">
+      <nav className="floating-navbar" aria-label="Sections">
         <button
           type="button"
           className="navbar-home"
@@ -126,36 +154,18 @@ export default function Navbar() {
         </button>
 
         <div className="navbar-links">
-          <button
-            type="button"
-            onClick={() => handleNavigation("projects", "Projects")}
-          >
-            Projects
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleNavigation("experience", "Experience")}
-          >
-            Experience
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleNavigation("principles", "Principles")}
-          >
-            Principles
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleNavigation("support", "Buy Coffee")}
-          >
-            Buy Coffee
-          </button>
+          {NAV_LINKS.map((link) => (
+            <button
+              key={link.id}
+              type="button"
+              aria-current={activeId === link.id ? "true" : undefined}
+              onClick={() => handleNavigation(link.id, link.label)}
+            >
+              {link.label}
+            </button>
+          ))}
         </div>
 
-        {/* Let's Talk */}
         <button
           type="button"
           className="navbar-talk"
@@ -164,8 +174,8 @@ export default function Navbar() {
             setIsTalkOpen(true);
           }}
         >
-          Let&apos;s talk
-          <span>→</span>
+          <span className="navbar-talk-label">Let&apos;s talk</span>
+          <MessageCircle size={18} strokeWidth={1.5} aria-hidden="true" />
         </button>
       </nav>
 
