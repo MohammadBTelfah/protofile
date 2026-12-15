@@ -203,6 +203,7 @@ export default function SpotifyPlayer() {
         className={`spotify-popup ${
           isOpen ? "is-open" : "is-closed"
         }`}
+        data-lenis-prevent
       >
         <div className="spotify-popup-header">
           <div>

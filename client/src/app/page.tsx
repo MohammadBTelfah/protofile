@@ -8,6 +8,8 @@ import Experience from "./components/sections/Experience";
 import Support from "./components/sections/Support";
 import Footer from "./components/layout/Footer";
 import Navbar from "./components/layout/Navbar";
+import SiteAnimations from "./components/layout/SiteAnimations";
+
 export default function Home() {
   return (
     <>
@@ -25,6 +27,7 @@ export default function Home() {
 
       <Footer />
       <Navbar />
+      <SiteAnimations />
     </>
   );
 }

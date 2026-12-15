@@ -534,6 +534,11 @@ a {
   border-radius: 12px;
 }
 
+/* Lenis disables pointer events on iframes while smoothing; keep the player usable. */
+.lenis.lenis-smooth .spotify-embed-player iframe {
+  pointer-events: auto;
+}
+
 .spotify-embed-player iframe {
   display: block;
   width: 100%;
@@ -702,25 +707,47 @@ a {
   transform: translateY(-9px) scale(1.06);
 }
 
-.hero-name .hero-letter:nth-child(4n + 1):hover,
-.hero-surname .hero-letter:nth-child(4n + 1):hover {
+.hero-letter-slot:nth-child(4n + 1) .hero-letter:hover {
   color: #000000 !important;
 }
 
-.hero-name .hero-letter:nth-child(4n + 2):hover,
-.hero-surname .hero-letter:nth-child(4n + 2):hover {
+.hero-letter-slot:nth-child(4n + 2) .hero-letter:hover {
   color: #ffffff !important;
   -webkit-text-stroke: 1.5px #111111;
 }
 
-.hero-name .hero-letter:nth-child(4n + 3):hover,
-.hero-surname .hero-letter:nth-child(4n + 3):hover {
+.hero-letter-slot:nth-child(4n + 3) .hero-letter:hover {
   color: #007a3d !important;
 }
 
-.hero-name .hero-letter:nth-child(4n + 4):hover,
-.hero-surname .hero-letter:nth-child(4n + 4):hover {
+.hero-letter-slot:nth-child(4n + 4) .hero-letter:hover {
   color: #ce1126 !important;
+}
+
+/* Wrappers used by the GSAP hero animations */
+.hero-letter-slot,
+.hero-letter-mask,
+.hero-letter-rise {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Only the bottom edge clips, so letters rise from "behind" the line. */
+  .hero-letter-mask {
+    clip-path: inset(-100% -50% 0 -50%);
+  }
+
+  /* Hidden until GSAP reveals them; shown anyway after 3s if JS fails. */
+  .hero-letter-rise {
+    visibility: hidden;
+    animation: hero-reveal-fallback 0s 3s forwards;
+  }
+}
+
+@keyframes hero-reveal-fallback {
+  to {
+    visibility: visible;
+  }
 }
 
 
@@ -2722,83 +2749,187 @@ a {
   font-size: 1.5rem;
 }
 
-/* Supporters */
+/* GitHub stats */
 
-.supporters-list {
-  display: flex;
-  flex-direction: column;
-  gap: 52px;
-
+.github-stats {
   width: 100%;
-  max-width: 600px;
+  max-width: 760px;
   margin: 90px auto 0;
 }
 
-.supporter-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 15px;
-  opacity: 0;
-  transform: translateY(25px);
-  animation: publishComment 0.6s ease forwards;
-  animation-delay: calc(var(--supporter-index) * 0.35s);
-}
-
-.supporter-avatar {
+.gh-header {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
+  gap: 10px;
+  margin-bottom: 26px;
 
-  width: 52px;
-  height: 52px;
-
-  font-size: 1.35rem;
-  border-radius: 18px;
+  color: #5f5f68;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
-.supporter-pink {
-  background: #ff3d78;
+.gh-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
 }
 
-.supporter-yellow {
-  background: #ffb800;
-}
-
-.supporter-green {
-  background: #00cbb5;
-}
-
-.supporter-info {
-  flex: 1;
-}
-
-.supporter-meta {
+.gh-card {
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 6px;
+  padding: 20px 18px;
 
+  background: #f6f6f8;
+  border: 1px solid #ececf0;
+  border-radius: 16px;
+}
+
+.gh-card strong {
   color: #17171c;
-  font-size: 1.05rem;
+  font-size: clamp(1.25rem, 2.6vw, 2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
 }
 
-.supporter-meta strong {
-  font-weight: 700;
-}
-
-.supporter-meta time {
-  color: #778091;
+.gh-card span {
+  color: #777783;
   font-size: 0.9rem;
 }
 
-.supporter-info p {
-  max-width: 500px;
-  margin: 7px 0 0;
+.gh-languages {
+  margin-top: 30px;
+}
+
+.gh-lang-bar {
+  display: flex;
+  gap: 3px;
+  height: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+.gh-lang-segment {
+  display: block;
+  min-width: 4px;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.gh-lang-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
 
   color: #292931;
-  font-size: 1rem;
-  line-height: 1.45;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.gh-lang-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gh-lang-legend em {
+  color: #8b8b96;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.gh-dot {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.gh-recent {
+  display: flex;
+  flex-direction: column;
+  margin-top: 36px;
+}
+
+.gh-recent-title {
+  margin-bottom: 8px;
+  color: #8b8b96;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.gh-repo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 4px;
+
+  color: #17171c;
+  border-bottom: 1px solid #ececf0;
+
+  transition:
+    padding 0.25s ease,
+    background 0.25s ease;
+}
+
+.gh-repo:hover {
+  padding-inline: 12px;
+  background: #f6f6f8;
+}
+
+.gh-repo strong {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 1.05rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gh-repo-lang,
+.gh-repo time {
+  color: #777783;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.gh-profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 26px;
+
+  color: #17171c;
+  font-weight: 700;
+  border-bottom: 2px solid #ffdd00;
+}
+
+@media (max-width: 650px) {
+  .github-stats {
+    margin-top: 60px;
+  }
+
+  .gh-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .gh-card {
+    padding: 16px 14px;
+  }
+
+  .gh-repo-lang {
+    display: none;
+  }
 }
 
 
@@ -2831,41 +2962,7 @@ a {
     font-size: 1rem;
   }
 
-  .supporters-list {
-    gap: 35px;
-    margin-top: 65px;
-  }
 
-  .supporter-avatar {
-    width: 46px;
-    height: 46px;
-    border-radius: 15px;
-  }
-
-  .supporter-meta {
-    font-size: 0.95rem;
-  }
-
-  .supporter-info p {
-    font-size: 0.95rem;
-  }
-}
-
-@keyframes publishComment {
-  0% {
-    opacity: 0;
-    transform: translateY(25px) scale(0.96);
-  }
-
-  70% {
-    opacity: 1;
-    transform: translateY(-3px) scale(1.01);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
 }
 
 /* =========================
@@ -3580,7 +3677,6 @@ select {
 }
 
 
-
 /* =========================================================
    RESPONSIVE REFINEMENT
    Appended overrides: preserve desktop styling and improve
@@ -4089,21 +4185,8 @@ a {
     overflow-wrap: anywhere;
   }
 
-  .supporters-list {
-    gap: 30px;
-    margin-top: 55px;
-  }
 
-  .supporter-card {
-    min-width: 0;
-    gap: 12px;
-  }
-
-  .supporter-info {
-    min-width: 0;
-  }
-
-  .footer {
+.footer {
     padding: 42px 0 110px;
   }
 
@@ -4305,7 +4388,6 @@ a {
   .terminal-grid,
   .projects-grid-background,
   .about-tag,
-  .supporter-card,
   .marquee-track {
     animation: none !important;
   }
@@ -4694,7 +4776,6 @@ a {
     padding: 15px;
   }
 }
-
 
 
 /* Keyboard focus */

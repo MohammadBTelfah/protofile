@@ -5,6 +5,7 @@ import { useEffect, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Box, ExternalLink, X, Globe } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
+import { setScrollLocked } from "../layout/SmoothScroll";
 
 type ProjectImage = {
   width: number;
@@ -270,6 +271,7 @@ export default function Projects() {
     const previousOverflow = document.body.style.overflow;
 
     document.body.style.overflow = "hidden";
+    setScrollLocked(true);
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -281,6 +283,7 @@ export default function Projects() {
 
     return () => {
       document.body.style.overflow = previousOverflow;
+      setScrollLocked(false);
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [selectedProject]);
@@ -358,7 +361,11 @@ export default function Projects() {
       </div>
 
       {selectedProject && (
-        <div className="project-modal-overlay" onClick={closeModal}>
+        <div
+          className="project-modal-overlay"
+          onClick={closeModal}
+          data-lenis-prevent
+        >
           <div
             className="project-modal"
             onClick={(event) => event.stopPropagation()}

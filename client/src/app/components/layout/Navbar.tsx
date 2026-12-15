@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { getLenis, setScrollLocked } from "./SmoothScroll";
 
 const EMAIL = "Telfahmohammad2003@gmail.com";
 
@@ -29,10 +30,16 @@ export default function Navbar() {
     });
 
     setTimeout(() => {
-      section.scrollIntoView({
-        behavior: "instant",
-        block: "start",
-      });
+      const lenis = getLenis();
+
+      if (lenis) {
+        lenis.scrollTo(section, { immediate: true, force: true });
+      } else {
+        section.scrollIntoView({
+          behavior: "instant",
+          block: "start",
+        });
+      }
 
       setTimeout(() => {
         setIsLeaving(false);
@@ -67,9 +74,11 @@ export default function Navbar() {
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    setScrollLocked(true);
 
     return () => {
       document.body.style.overflow = previousOverflow;
+      setScrollLocked(false);
     };
   }, [isTalkOpen]);
 
@@ -181,6 +190,7 @@ export default function Navbar() {
       {isTalkOpen && (
         <div
           className="talk-modal-overlay"
+          data-lenis-prevent
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) {
               setIsTalkOpen(false);

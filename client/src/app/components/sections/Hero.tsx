@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import type { PointerEvent } from "react";
+import { useRef } from "react";
+import { gsap, useGSAP } from "../../lib/gsap";
 
 const techPaths = [
   {
@@ -54,60 +54,182 @@ function JordanFlag() {
   );
 }
 
+// كل حرف بأربع طبقات، كل طبقة إلها أنيميشن لحالها حتى ما يتعارضوا:
+// slot = تفرّق الحروف مع السكرول، mask = المغناطيس مع الماوس،
+// rise = طلوع الحرف وقت التحميل، hero-letter = تأثير الـ hover بالـ CSS
 function HoverLetters({ text }: { text: string }) {
   return (
     <>
       {Array.from(text).map((letter, index) => (
-        <span key={`${letter}-${index}`} className="hero-letter">
-          {letter}
+        <span
+          key={`${letter}-${index}`}
+          className="hero-letter-slot"
+          aria-hidden="true"
+        >
+          <span className="hero-letter-mask">
+            <span className="hero-letter-rise">
+              <span className="hero-letter" data-letter={letter}>
+                {letter}
+              </span>
+            </span>
+          </span>
         </span>
       ))}
     </>
   );
 }
 
-const nameTransform = (x: number, y: number) =>
-  `perspective(1000px) rotateX(${x}deg) rotateY(${y}deg)`;
+const MAGNET_RADIUS = 170;
+const MAGNET_STRENGTH = 0.35;
 
 export default function Hero() {
-  // نعدّل الـ transform مباشرة على العنصر بدل setState مع كل حركة ماوس
+  const heroRef = useRef<HTMLElement>(null);
   const nameRef = useRef<HTMLDivElement>(null);
-  const frame = useRef(0);
 
-  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+  useGSAP(
+    (_context, contextSafe) => {
+      const mm = gsap.matchMedia();
 
-  function setRotation({ x, y }: { x: number; y: number }) {
-    cancelAnimationFrame(frame.current);
-    frame.current = requestAnimationFrame(() => {
-      if (nameRef.current) {
-        nameRef.current.style.transform = nameTransform(x, y);
-      }
-    });
-  }
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        // 1) Intro: each letter rises from behind a mask while scrambling.
+        const intro = gsap.timeline({ delay: 0.15 });
 
-  function handleNameMove(e: PointerEvent<HTMLDivElement>) {
-    const rect = e.currentTarget.getBoundingClientRect();
+        (["#hero-first", "#hero-last"] as const).forEach((line, lineIndex) => {
+          const rises = gsap.utils.toArray<HTMLElement>(
+            `${line} .hero-letter-rise`
+          );
 
-    // نحسب موقع الماوس بالنسبة لمركز الاسم
-    const mouseX =
-      (e.clientX - rect.left) / rect.width - 0.5;
+          intro.fromTo(
+            rises,
+            { yPercent: 115, visibility: "visible" },
+            {
+              yPercent: 0,
+              duration: 0.9,
+              ease: "expo.out",
+              stagger: 0.06,
+            },
+            lineIndex === 0 ? 0 : 0.35
+          );
 
-    const mouseY =
-      (e.clientY - rect.top) / rect.height - 0.5;
+          rises.forEach((rise, index) => {
+            const letter = rise.querySelector<HTMLElement>(".hero-letter");
+            if (!letter) return;
 
-    // دوران خفيف بحد أقصى 7 درجات
-    setRotation({
-      x: -mouseY * 14,
-      y: mouseX * 14,
-    });
-  }
+            intro.to(
+              letter,
+              {
+                duration: 0.8,
+                scrambleText: {
+                  text: letter.dataset.letter ?? "",
+                  chars: "ABCDEFGHJKLMNOPQRSTUVWXYZ#%&",
+                  speed: 0.6,
+                },
+                ease: "none",
+              },
+              (lineIndex === 0 ? 0 : 0.35) + index * 0.06
+            );
+          });
+        });
 
-  function resetName() {
-    setRotation({ x: 0, y: 0 });
-  }
+        intro
+          .from(
+            ".jordan-flag-wrap",
+            { y: -40, opacity: 0, rotation: -25, duration: 0.9, ease: "back.out(2)" },
+            0.7
+          )
+          .from(
+            ".hero-orbit-text",
+            { opacity: 0, duration: 1.4, ease: "power2.out" },
+            0.4
+          )
+          // Remove the mask so hover / magnet effects aren't clipped.
+          .set(".hero-letter-mask", { clipPath: "none" });
+
+        // 2) Scroll: the two lines split apart and the letters scatter.
+        const scroll = gsap.timeline({
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.8,
+          },
+        });
+
+        scroll
+          .to("#hero-first", { xPercent: -18, ease: "none" }, 0)
+          .to("#hero-last", { xPercent: 18, ease: "none" }, 0)
+          .to(
+            ".hero-letter-slot",
+            {
+              y: (index) => (index % 2 ? -1 : 1) * (40 + (index % 3) * 30),
+              rotation: (index) => (index % 2 ? -1 : 1) * (8 + (index % 4) * 5),
+              opacity: 0.15,
+              ease: "none",
+              stagger: { each: 0.02, from: "center" },
+            },
+            0
+          )
+          // Different elements than the intro tweens, so the two never fight.
+          .to(".hero-sound", { opacity: 0, ease: "none" }, 0)
+          .to(".hero-background", { opacity: 0.2, ease: "none" }, 0);
+      });
+
+      // 3) Magnetic letters (mouse / trackpad only).
+      mm.add(
+        "(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)",
+        () => {
+          const group = nameRef.current;
+          if (!group) return;
+
+          const masks = gsap.utils.toArray<HTMLElement>(
+            ".hero-letter-mask",
+            group
+          );
+
+          const movers = masks.map((mask) => ({
+            mask,
+            x: gsap.quickTo(mask, "x", { duration: 0.45, ease: "power3.out" }),
+            y: gsap.quickTo(mask, "y", { duration: 0.45, ease: "power3.out" }),
+          }));
+
+          const onMove = contextSafe!((event: PointerEvent) => {
+            for (const { mask, x, y } of movers) {
+              const rect = mask.getBoundingClientRect();
+              const dx = event.clientX - (rect.left + rect.width / 2);
+              const dy = event.clientY - (rect.top + rect.height / 2);
+              const distance = Math.hypot(dx, dy);
+              const pull = Math.max(0, 1 - distance / MAGNET_RADIUS);
+
+              x(dx * MAGNET_STRENGTH * pull);
+              y(dy * MAGNET_STRENGTH * pull);
+            }
+          });
+
+          const onLeave = contextSafe!(() => {
+            gsap.to(masks, {
+              x: 0,
+              y: 0,
+              duration: 1.1,
+              ease: "elastic.out(1, 0.35)",
+              overwrite: true,
+            });
+          });
+
+          group.addEventListener("pointermove", onMove);
+          group.addEventListener("pointerleave", onLeave);
+
+          return () => {
+            group.removeEventListener("pointermove", onMove);
+            group.removeEventListener("pointerleave", onLeave);
+          };
+        }
+      );
+    },
+    { scope: heroRef }
+  );
 
   return (
-    <section className="hero" id="home">
+    <section className="hero" id="home" ref={heroRef}>
       <div className="hero-background">
         <svg
           className="hero-orbit-text"
@@ -143,18 +265,12 @@ export default function Hero() {
           <JordanFlag />
         </div>
 
-        <div
-          ref={nameRef}
-          className="hero-name-group"
-          onPointerMove={handleNameMove}
-          onPointerLeave={resetName}
-          style={{ transform: nameTransform(0, 0) }}
-        >
-          <h1 className="hero-name" aria-label="Mohammad">
+        <div ref={nameRef} className="hero-name-group">
+          <h1 className="hero-name" id="hero-first" aria-label="Mohammad">
             <HoverLetters text="MOHAMMAD" />
           </h1>
 
-          <h2 className="hero-surname" aria-label="Telfah">
+          <h2 className="hero-surname" id="hero-last" aria-label="Telfah">
             <HoverLetters text="TELFAH" />
           </h2>
         </div>
