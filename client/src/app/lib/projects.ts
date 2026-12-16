@@ -228,6 +228,71 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    id: 6,
+    icon: "/images/avern-logo.png",
+    title: "Avern",
+    ar: {
+      shortDescription: "معرض سيارات ومُعدّ سيارات تفاعلي بالـ 3D",
+      description:
+        "Avern معرض ومُعدّ سيارات لماركة سيارات أداء خيالية. الزائر ببني سيارته خطوة بخطوة: اللون والجنوط والكاليبرات والمقصورة، والسعر بتحدّث مباشرة. فيه عرض 3D بتلف فيه السيارة وبتكبس على نقاط لتقرّب الكاميرا، ومقارنة بين الموديلات، وحاسبة تمويل، وحجز تجربة قيادة بمواعيد حقيقية، وحسابات للمستخدمين، ولوحة إدارة. الموقع كامل بالعربي والإنجليزي.",
+    },
+    shortDescription: "A showroom and 3D car configurator for a fictional performance brand",
+    description:
+      "Avern is a showroom and car configurator for a fictional performance car brand. Visitors build their car step by step, choosing colour, wheels, brake calipers and interior while the price updates live. An interactive 3D view lets them turn the car and tap hotspots to fly the camera to the engine, brakes, wheels or aero. The site also has model comparison, a finance calculator, test drive booking with real time slots, user accounts and an admin panel, all in Arabic and English.",
+    link: "https://github.com/MohammadBTelfah/Avern",
+    liveLink: "https://avern-pi.vercel.app/",
+    images: [
+      {
+        src: "/images/avern-home.webp",
+        width: 2000,
+        height: 1250,
+        alt: "Avern homepage with the VANTA R in crimson",
+      },
+      {
+        src: "/images/avern-colours.webp",
+        width: 2000,
+        height: 1250,
+        alt: "Avern configurator colour step",
+      },
+      {
+        src: "/images/avern-wheels.webp",
+        width: 2000,
+        height: 1250,
+        alt: "Avern configurator wheels step with caliper colours",
+      },
+      {
+        src: "/images/avern-interior.webp",
+        width: 2000,
+        height: 1250,
+        alt: "Avern configurator interior step with seat options",
+      },
+      {
+        src: "/images/avern-finish.webp",
+        width: 2000,
+        height: 1250,
+        alt: "Avern build summary with price and reservation actions",
+      },
+      {
+        src: "/images/avern-3d.webp",
+        width: 2000,
+        height: 1250,
+        alt: "Avern interactive 3D view of the car",
+      },
+      {
+        src: "/images/avern-3d-detail.webp",
+        width: 2000,
+        height: 1250,
+        alt: "Avern 3D view zoomed on a wheel hotspot",
+      },
+      {
+        src: "/images/avern-compare.webp",
+        width: 2000,
+        height: 1250,
+        alt: "Avern model comparison page",
+      },
+    ],
+  },
 ];
 
 /** The project with its text in the page's language. */
