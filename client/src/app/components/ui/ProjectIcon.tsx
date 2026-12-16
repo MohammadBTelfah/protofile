@@ -8,6 +8,7 @@ const logoSizes: Record<string, [number, number]> = {
   "/images/qandeel-logo.png": [800, 840],
   "/images/raqmu-logo.png": [1024, 1024],
   "/images/auriq-logo.png": [1760, 1778],
+  "/images/avern-logo.png": [1024, 1024],
 };
 
 export default function ProjectIcon({ icon, size = 28 }: { icon: Project["icon"]; size?: number }) {
