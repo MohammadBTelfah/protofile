@@ -8,6 +8,31 @@ type CaseStudy = {
 };
 
 export const caseStudies: Record<string, CaseStudy> = {
+  nutrimate: {
+    stack: ["Flutter", "Dart", "Riverpod", "NestJS", "TypeScript", "MongoDB", "Mongoose", "Supabase", "Claude API", "Vitest"],
+    highlights: {
+      en: [
+        "Reads a dietitian's plan or InBody report from a photo or PDF with AI, and saves nothing until the user reviews and confirms every value.",
+        "One-tap meal logging against the day's plan, with alternatives, food search, saved meals and meal-photo estimates.",
+        "Water goal from body weight, weekly adherence and streaks, a fasting timer, and weight, muscle and fat trends.",
+        "AI weekly plan in the style of the last plan, at the same calorie level and avoiding allergies, exported as a branded PDF.",
+        "Offline mode that shows cached data and queues meal and water logs until the phone is back online.",
+        "NestJS API with Supabase JWT auth, rate limits and daily AI quotas, strict validation, Helmet headers and private storage behind signed URLs. The AI key never leaves the server.",
+        "318 tests across the backend (unit and e2e) and the Flutter app.",
+        "Arabic (RTL) and English, light and dark themes, reminders and a home-screen widget.",
+      ],
+      ar: [
+        "يقرأ خطة الأخصائي أو تقرير InBody من صورة أو PDF بالذكاء الاصطناعي، ولا يحفظ شيئًا قبل أن يراجع المستخدم كل رقم ويؤكده.",
+        "تسجيل الوجبات بضغطة حسب خطة اليوم، مع البدائل، والبحث عن الأكل، والوجبات المحفوظة، وتقدير السعرات من صورة الوجبة.",
+        "هدف ماء محسوب من الوزن، ونسبة الالتزام الأسبوعية والأيام المتتالية، ومؤقت صيام، ومتابعة الوزن والعضل والدهون.",
+        "جدول أسبوعي بالذكاء الاصطناعي بأسلوب آخر خطة وبنفس السعرات ومن غير مسببات الحساسية، وتنزيله PDF.",
+        "وضع بدون إنترنت يعرض البيانات المحفوظة ويؤجّل تسجيل الوجبات والماء حتى يرجع الاتصال.",
+        "خادم NestJS بتوثيق Supabase JWT، وتحديد معدّل الطلبات وحصة يومية للذكاء الاصطناعي، وتحقق صارم من المدخلات، وترويسات Helmet، وتخزين خاص بروابط موقّعة. مفتاح الذكاء الاصطناعي لا يخرج من الخادم.",
+        "‏318 اختبارًا بين الخادم (وحدات وe2e) وتطبيق Flutter.",
+        "عربي (من اليمين لليسار) وإنجليزي، ووضع فاتح وليلي، وتذكيرات، وويدجت للشاشة الرئيسية.",
+      ],
+    },
+  },
   avern: {
     stack: ["Next.js", "React", "TypeScript", "Three.js", "React Three Fiber", "MongoDB", "Mongoose", "Tailwind CSS", "GSAP", "Zod", "Blender"],
     highlights: {
