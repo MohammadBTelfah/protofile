@@ -293,6 +293,58 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    id: 7,
+    icon: "/images/nutrimate-logo.png",
+    title: "NutriMate",
+    ar: {
+      shortDescription: "تطبيق تغذية بيقرأ خطة أخصائيك ويتابع وجباتك يوم بيوم",
+      description:
+        "NutriMate تطبيق موبايل بالعربي والإنجليزي بيحطّ خطة أخصائي التغذية بجيبك. بترفع صورة أو PDF للخطة أو لتقرير InBody، والذكاء الاصطناعي بيقرأه وإنت بتراجع كل رقم قبل ما ينحفظ. بعدها بتسجّل وجباتك وكاسات المي بكبسة، وبتشوف سعراتك وعناصرك الغذائية مقابل الخطة، وبتتابع وزنك وتقدّمك. ولما ما تقدر تروح عالأخصائي، بيعملك جدول أسبوع كامل بنفس أسلوب خطتك الأخيرة وبتنزّله PDF.",
+    },
+    shortDescription: "A nutrition app that reads your dietitian's plan and tracks every meal against it",
+    description:
+      "NutriMate is a bilingual Arabic and English mobile app that puts your dietitian's plan in your pocket. Upload a photo or PDF of your plan or InBody report, AI reads it, and you review every value before it is saved. Then log meals and water in one tap, see calories and macros against the plan, and follow your weight and progress. For a week you can't see your dietitian, it writes 7 days in the style of your last plan and exports them as a PDF.",
+    link: "https://github.com/MohammadBTelfah/nutrimate",
+    images: [
+      {
+        src: "/images/nutrimate-hero.webp",
+        width: 2000,
+        height: 1125,
+        alt: "NutriMate app screens with the meal plan view",
+      },
+      {
+        src: "/images/nutrimate-themes.webp",
+        width: 2000,
+        height: 1125,
+        alt: "NutriMate home screen in light and dark themes",
+      },
+      {
+        src: "/images/nutrimate-home.webp",
+        width: 924,
+        height: 2000,
+        alt: "NutriMate home with daily calories and macros",
+      },
+      {
+        src: "/images/nutrimate-meals.webp",
+        width: 924,
+        height: 2000,
+        alt: "NutriMate meals from the dietitian plan",
+      },
+      {
+        src: "/images/nutrimate-plans.webp",
+        width: 924,
+        height: 2000,
+        alt: "NutriMate plans list with the AI weekly plan",
+      },
+      {
+        src: "/images/nutrimate-dark.webp",
+        width: 924,
+        height: 2000,
+        alt: "NutriMate home screen in dark theme",
+      },
+    ],
+  },
 ];
 
 /** The project with its text in the page's language. */
