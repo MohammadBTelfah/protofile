@@ -42,10 +42,10 @@ const STACK = [
   "TypeScript",
   "Node.js",
   "Express",
-  "Prisma",
+  "MongoDB",
   "Tailwind CSS",
-  "React Query",
-  "Zustand",
+  "Flutter",
+  "NestJS",
   "GitHub Actions",
 ];
 
