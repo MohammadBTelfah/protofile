@@ -8,7 +8,7 @@ const techPaths = [
   {
     id: "left",
     d: "M -100 100 Q 300 520 650 280",
-    text: "Redux — React Query — Zustand — Next.js — Node.js — Express.js — Prisma — Circle CI — ",
+    text: "Redux — Flutter — NestJS — Next.js — Node.js — Express.js — MongoDB — Circle CI — ",
     duration: "32s",
   },
   {
