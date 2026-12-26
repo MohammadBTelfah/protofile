@@ -307,6 +307,7 @@ export const projects: Project[] = [
     description:
       "NutriMate is a bilingual Arabic and English mobile app that puts your dietitian's plan in your pocket. Upload a photo or PDF of your plan or InBody report, AI reads it, and you review every value before it is saved. Then log meals and water in one tap, see calories and macros against the plan, and follow your weight and progress. For a week you can't see your dietitian, it writes 7 days in the style of your last plan and exports them as a PDF.",
     link: "https://github.com/MohammadBTelfah/nutrimate",
+    liveLink: "https://nutrimate-azure-alpha.vercel.app/",
     images: [
       {
         src: "/images/nutrimate-hero.webp",
