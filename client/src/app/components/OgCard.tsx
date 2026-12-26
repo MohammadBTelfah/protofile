@@ -62,7 +62,7 @@ export default function OgCard() {
             color: "#737373",
           }}
         >
-          <span>mohammad-portfolio-nu.vercel.app</span>
+          <span>mohammadtelfah.com</span>
 
           {/* Signature: the Jordan flag stripes from the hero */}
           <div style={{ display: "flex", width: 120, height: 12, borderRadius: 6, overflow: "hidden" }}>
