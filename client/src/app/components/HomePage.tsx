@@ -22,7 +22,7 @@ function personJsonLd(locale: Locale) {
     name: t.name,
     jobTitle: t.role,
     url: `${SITE_URL}${homePath[locale]}`,
-    image: `${SITE_URL}/opengraph-image`,
+    image: `${SITE_URL}/images/og-image.jpg`,
     sameAs: PROFILES,
     address: { "@type": "PostalAddress", addressLocality: "Amman", addressCountry: "JO" },
     alumniOf: "Jordan University of Science and Technology",
