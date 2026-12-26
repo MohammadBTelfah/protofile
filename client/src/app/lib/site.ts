@@ -1,5 +1,5 @@
 // Site-wide constants shared by metadata, the sitemap and structured data.
-export const SITE_URL = "https://mohammad-portfolio-nu.vercel.app";
+export const SITE_URL = "https://mohammadtelfah.com";
 
 export const PROFILES = [
   "https://github.com/MohammadBTelfah",
