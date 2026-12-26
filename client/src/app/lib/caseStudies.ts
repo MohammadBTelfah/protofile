@@ -88,14 +88,14 @@ export const caseStudies: Record<string, CaseStudy> = {
     highlights: {
       en: [
         "Cross-platform construction management app built with Flutter and a Node.js, Express and MongoDB backend.",
-        "OpenAI Vision (GPT-4o-mini) reads floor plans and extracts dimensions, rooms, wall perimeters and openings.",
+        "OpenAI Vision (GPT-4o) reads floor plans and extracts dimensions, rooms, wall perimeters and openings.",
         "Arabic and English OCR with Tesseract.js pulls details from Jordanian national ID documents.",
         "A rule-based Bill of Quantities estimates material quantities and costs.",
         "Project management, contractor offers, contracts and a React.js admin panel.",
       ],
       ar: [
         "تطبيق متعدد المنصات لإدارة مشاريع البناء، مبني بـ Flutter مع خادم Node.js وExpress وMongoDB.",
-        "‏OpenAI Vision ‏(GPT-4o-mini) يقرأ المخططات ويستخرج الأبعاد والغرف ومحيط الجدران والفتحات.",
+        "‏OpenAI Vision ‏(GPT-4o) يقرأ المخططات ويستخرج الأبعاد والغرف ومحيط الجدران والفتحات.",
         "قراءة النصوص بالعربي والإنجليزي عبر Tesseract.js لاستخراج بيانات الهوية الأردنية.",
         "نظام جداول كميات (BOQ) مبني على قواعد يقدّر كميات المواد وتكاليفها.",
         "إدارة المشاريع وعروض المقاولين والعقود، مع لوحة إدارة مبنية بـ React.js.",
@@ -116,7 +116,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     },
   },
   qandeel: {
-    stack: ["React.js", "Node.js", "Tailwind CSS"],
+    stack: ["React.js", "Material UI", "Node.js", "Express.js", "MongoDB"],
     highlights: {
       en: [
         "Responsive full-stack e-commerce site for desktop and mobile.",
