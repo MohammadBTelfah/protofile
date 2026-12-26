@@ -8,6 +8,31 @@ type CaseStudy = {
 };
 
 export const caseStudies: Record<string, CaseStudy> = {
+  kafalati: {
+    stack: ["Flutter", "Dart", "Riverpod", "Drift", "Node.js", "Express.js", "TypeScript", "MongoDB", "Zod", "Cloudinary", "Next.js", "Docker"],
+    highlights: {
+      en: [
+        "Reads the store, date and price from a receipt photo in Arabic or English. Nothing is saved until the user confirms it, and unclear fields are flagged instead of guessed.",
+        "Offline first: screens read only from a local Drift database, and every change is saved and queued in one transaction, then synced.",
+        "Sync that is safe to repeat: resending a request changes nothing, edits to different fields are merged, and real conflicts are shown to the user to decide.",
+        "Reminders 30 days and 7 days before a warranty ends, a timeline of upcoming ends, and the total value still under warranty.",
+        "Receipt photos upload straight to private storage through links signed by the API, with location and other hidden data removed.",
+        "Argon2id passwords, 15-minute access tokens, rotating refresh tokens stored only as hashes, and an optional fingerprint or face lock.",
+        "OpenAPI document generated from the Zod schemas and checked in CI, with separate pipelines for the API, the app and the site.",
+        "Bilingual landing page built with Next.js and GSAP, with a direct Android download.",
+      ],
+      ar: [
+        "يقرأ المتجر والتاريخ والسعر من صورة الفاتورة بالعربي أو الإنجليزي. لا يُحفظ شيء قبل تأكيد المستخدم، والحقول غير الواضحة يُنبَّه إليها بدل تخمينها.",
+        "يعمل بدون إنترنت أولًا: الشاشات تقرأ من قاعدة بيانات Drift على الهاتف فقط، وكل تعديل يُحفظ ويدخل قائمة الانتظار في عملية واحدة ثم تتم مزامنته.",
+        "مزامنة آمنة عند التكرار: إعادة إرسال الطلب لا تغيّر شيئًا، والتعديلات على حقول مختلفة تُدمج، والتعارض الحقيقي يُعرض على المستخدم ليقرر.",
+        "تذكير قبل 30 يومًا وقبل 7 أيام من نهاية الكفالة، وخط زمني للكفالات القادمة، وإجمالي قيمة الأجهزة المكفولة.",
+        "صور الفواتير تُرفع مباشرة إلى تخزين خاص بروابط يوقّعها الخادم، مع إزالة الموقع والبيانات المخفية منها.",
+        "كلمات مرور بـ Argon2id، ورموز دخول مدتها 15 دقيقة، ورموز تجديد متغيّرة تُخزَّن كـ hash فقط، وقفل اختياري بالبصمة أو الوجه.",
+        "توثيق OpenAPI يُولَّد من مخططات Zod ويُفحص في CI، مع مسار فحص منفصل لكل من الخادم والتطبيق والموقع.",
+        "صفحة تعريف بلغتين مبنية بـ Next.js وGSAP، مع تحميل مباشر لأندرويد.",
+      ],
+    },
+  },
   nutrimate: {
     stack: ["Flutter", "Dart", "Riverpod", "NestJS", "TypeScript", "MongoDB", "Mongoose", "Supabase", "Claude API", "Vitest"],
     highlights: {

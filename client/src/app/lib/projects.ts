@@ -14,7 +14,8 @@ export const projects: Project[] = [
     shortDescription: "AI-powered construction analysis platform",
     description:
       "My graduation project. Damanah allows users to upload a house plan, then uses AI to analyze the file and estimate construction quantities and costs. It also helps users connect with contractors, compare offers, and manage projects, contracts, and construction progress in one place.",
-    link: "https://github.com/MohammadBTelfah/Damanah",
+    link: "https://github.com/MohammadBTelfah/damanh-app",
+    liveLink: "https://damanah.vercel.app/",
     images: [
       {
         src: "/images/hero.png",
@@ -342,6 +343,61 @@ export const projects: Project[] = [
         width: 924,
         height: 2000,
         alt: "NutriMate home screen in dark theme",
+      },
+    ],
+  },
+  {
+    id: 8,
+    icon: "/images/kafalati-logo.png",
+    title: "Kafalati",
+    ar: {
+      shortDescription: "تطبيق بيحفظ فواتير أجهزتك وبيذكّرك قبل ما تنتهي الكفالة",
+      description:
+        "كفالتي تطبيق موبايل بيحفظ فواتير أجهزتك وبيعرف متى بتنتهي كفالة كل جهاز. بتصوّر الفاتورة مرة وحدة، والتطبيق بيقرأ المتجر والتاريخ والسعر، وإنت بتراجعهم قبل الحفظ. بعدها بيعدّلك الأيام الباقية وبيذكّرك قبل 30 يوم وقبل 7 أيام من نهاية الكفالة. بيشتغل بدون إنترنت وبيعمل مزامنة لما يرجع الاتصال، بالعربي والإنجليزي وبوضع فاتح وليلي.",
+      images: [
+        {
+          src: "/images/kafalati-hero-ar.webp",
+          width: 2000,
+          height: 1250,
+          alt: "الشاشة الرئيسية وتفاصيل المنتج في تطبيق كفالتي",
+        },
+        {
+          src: "/images/kafalati-screens-ar.webp",
+          width: 2000,
+          height: 1250,
+          alt: "شاشات الترحيب والرئيسية وقائمة المنتجات في كفالتي",
+        },
+        {
+          src: "/images/kafalati-themes-ar.webp",
+          width: 2000,
+          height: 1250,
+          alt: "كفالتي بالوضع الليلي والوضع الفاتح",
+        },
+      ],
+    },
+    shortDescription: "A mobile app that keeps your receipts and reminds you before a warranty ends",
+    description:
+      "Kafalati is a mobile app that keeps the receipts for your devices and knows when each warranty ends. Photograph a receipt once, and the app reads the store, date and price for you to review before saving. It then counts down each warranty and reminds you 30 days and 7 days before the end. It works offline and syncs when there is a connection, in Arabic and English, with light and dark themes.",
+    link: "https://github.com/MohammadBTelfah/Kafalati",
+    liveLink: "https://kafalati.vercel.app/",
+    images: [
+      {
+        src: "/images/kafalati-hero-en.webp",
+        width: 2000,
+        height: 1250,
+        alt: "Kafalati home screen and product details",
+      },
+      {
+        src: "/images/kafalati-screens-en.webp",
+        width: 2000,
+        height: 1250,
+        alt: "Kafalati welcome, home and product list screens",
+      },
+      {
+        src: "/images/kafalati-themes-en.webp",
+        width: 2000,
+        height: 1250,
+        alt: "Kafalati in light and dark themes",
       },
     ],
   },
