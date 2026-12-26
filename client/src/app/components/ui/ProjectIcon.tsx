@@ -10,6 +10,7 @@ const logoSizes: Record<string, [number, number]> = {
   "/images/auriq-logo.png": [1760, 1778],
   "/images/avern-logo.png": [1024, 1024],
   "/images/nutrimate-logo.png": [1024, 1024],
+  "/images/kafalati-logo.png": [1024, 1024],
 };
 
 export default function ProjectIcon({ icon, size = 28 }: { icon: Project["icon"]; size?: number }) {

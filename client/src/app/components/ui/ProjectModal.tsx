@@ -33,8 +33,8 @@ export type Project = {
   link: string;
   liveLink?: string;
   images?: ProjectImage[];
-  /** Arabic text for the /ar page. */
-  ar?: { shortDescription: string; description: string };
+  /** Arabic text for the /ar page, and Arabic screenshots when there are any. */
+  ar?: { shortDescription: string; description: string; images?: ProjectImage[] };
 };
 
 // Intrinsic logo dimensions so next/image keeps the same layout.
