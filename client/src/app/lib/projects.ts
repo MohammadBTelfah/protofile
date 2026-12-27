@@ -402,6 +402,73 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    id: 9,
+    icon: "/images/nar-alqira-logo.png",
+    title: "Nar Al-Qira",
+    ar: {
+      shortDescription: "متجر قهوة عربية وتمور وحلويات، مع لوحة تحكم لصاحبه",
+      description:
+        "نار القِرى متجر إلكتروني للقهوة العربية والتمور والحلويات، بالعربي والإنجليزي. الضيف بيتسوّق وبيختار لون قهوته، وبيعبّي علبة ضيافة من 4 أو 6 أو 9 خانات، وبيطلب بدون حساب والدفع عند الاستلام، وبعدها بيتتبّع طلبه برقم الطلب ورقم الهاتف. وصاحب المتجر عنده لوحة تحكم للطلبات والمنتجات والمخزون والمبيعات. المنتجات والأسعار بالمتجر محتوى تجريبي.",
+      images: [
+        {
+          src: "/images/nar-alqira-hero.webp",
+          width: 2000,
+          height: 1500,
+          alt: "الصفحة الرئيسية لنار القِرى على الكمبيوتر والهاتف",
+        },
+        {
+          src: "/images/nar-alqira-pages.webp",
+          width: 2000,
+          height: 1250,
+          alt: "صفحات القهوة واختيار التحميص وعلبة الضيافة والتواصل في نار القِرى",
+        },
+        {
+          src: "/images/nar-alqira-mobile.webp",
+          width: 2000,
+          height: 1500,
+          alt: "شاشات المتجر والتحميص والمنتج وعلبة الضيافة على الهاتف",
+        },
+        {
+          src: "/images/nar-alqira-admin.webp",
+          width: 2000,
+          height: 1500,
+          alt: "ملخص لوحة تحكم نار القِرى مع الطلبات ومبيعات 14 يومًا",
+        },
+      ],
+    },
+    shortDescription: "An online shop for Arabic coffee, dates and sweets, with its own admin",
+    description:
+      "Nar Al-Qira is an online shop for Arabic coffee, dates and sweets, in Arabic and English. Guests pick their roast, fill a hospitality box of 4, 6 or 9 pieces, and order without an account, paying cash on delivery. They can then track the order with its number and their phone number. The owner has an admin for orders, products, stock and sales. The products and prices are demo content.",
+    link: "https://github.com/MohammadBTelfah/nar-alqira",
+    liveLink: "https://nar-alqira-api.onrender.com/ar",
+    images: [
+      {
+        src: "/images/nar-alqira-hero.webp",
+        width: 2000,
+        height: 1500,
+        alt: "Nar Al-Qira home page on a desktop and a phone",
+      },
+      {
+        src: "/images/nar-alqira-pages.webp",
+        width: 2000,
+        height: 1250,
+        alt: "Nar Al-Qira coffee, roast picker, hospitality box and contact pages",
+      },
+      {
+        src: "/images/nar-alqira-mobile.webp",
+        width: 2000,
+        height: 1500,
+        alt: "Nar Al-Qira shop, roast, product and box screens on phones",
+      },
+      {
+        src: "/images/nar-alqira-admin.webp",
+        width: 2000,
+        height: 1500,
+        alt: "Nar Al-Qira admin summary with orders and 14 days of sales",
+      },
+    ],
+  },
 ];
 
 /** The project with its text in the page's language. */
