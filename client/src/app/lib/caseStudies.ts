@@ -8,6 +8,31 @@ type CaseStudy = {
 };
 
 export const caseStudies: Record<string, CaseStudy> = {
+  "nar-al-qira": {
+    stack: ["React.js", "TypeScript", "Vite", "Tailwind CSS", "Zustand", "GSAP", "Lenis", "Node.js", "Express.js", "MongoDB", "Zod", "Resend"],
+    highlights: {
+      en: [
+        "The server works out every price again from the database. If the total differs from the one the guest saw, the order stops instead of charging a different price.",
+        "An order and its stock are saved in one transaction, and stock is taken only if enough is left, so two guests cannot buy the same last piece.",
+        "Sending the same order twice returns the first one instead of creating a second, using an idempotency key.",
+        "Hospitality box builder with 4, 6 or 9 slots, and delivery fees for each governorate.",
+        "Scroll scenes with GSAP and Lenis, such as a cup that roasts from blonde to dark, with still versions for reduced motion.",
+        "Admin for the owner: orders that wait, sales, best sellers and low stock, plus product editing with photos resized in the browser.",
+        "bcrypt admin password, session tokens stored only as hashes, a strict Content Security Policy, rate limits, and Zod checks in the browser and on the server.",
+        "Arabic (right to left) and English on every shop page.",
+      ],
+      ar: [
+        "الخادم يعيد حساب كل سعر من قاعدة البيانات. إذا اختلف المجموع عمّا رآه الضيف، يتوقف الطلب بدل أن يُحسب عليه سعر آخر.",
+        "الطلب ومخزونه يُحفظان في عملية واحدة، ولا يُخصم المخزون إلا إذا كانت الكمية كافية، فلا يشتري ضيفان القطعة الأخيرة نفسها.",
+        "إرسال الطلب نفسه مرتين يعيد الطلب الأول ولا ينشئ طلبًا ثانيًا، باستخدام مفتاح خاص بكل طلب.",
+        "علبة ضيافة يعبّئها الضيف من 4 أو 6 أو 9 خانات، ورسوم توصيل لكل محافظة.",
+        "مشاهد تتحرك مع التمرير بـ GSAP وLenis، مثل فنجان يتحمّص من الأشقر إلى الغامق، ونسخ ثابتة لمن يفضّل تقليل الحركة.",
+        "لوحة تحكم لصاحب المتجر: الطلبات المنتظرة والمبيعات والأكثر مبيعًا والمخزون القليل، وتعديل المنتجات مع تصغير الصور في المتصفح.",
+        "كلمة مرور الإدارة بـ bcrypt، ورموز الجلسات تُخزَّن كـ hash فقط، وسياسة CSP صارمة، وحدود لعدد الطلبات، وفحص بـ Zod في المتصفح والخادم.",
+        "العربية (من اليمين لليسار) والإنجليزية في كل صفحات المتجر.",
+      ],
+    },
+  },
   kafalati: {
     stack: ["Flutter", "Dart", "Riverpod", "Drift", "Node.js", "Express.js", "TypeScript", "MongoDB", "Zod", "Cloudinary", "Next.js", "Docker"],
     highlights: {
