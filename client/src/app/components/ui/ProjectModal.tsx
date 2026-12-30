@@ -62,6 +62,7 @@ export default function ProjectModal({ locale, projects, index, onClose, onNavig
   const [imageIndex, setImageIndex] = useState(0);
   const [prevProject, setPrevProject] = useState(project.id);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const thumbsRef = useRef<HTMLDivElement>(null);
 
   // Start every project on its first screenshot.
   if (prevProject !== project.id) {
@@ -104,6 +105,16 @@ export default function ProjectModal({ locale, projects, index, onClose, onNavig
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   });
+
+  // Keep the chosen thumbnail in view, moving only the strip and not the dialog.
+  useEffect(() => {
+    const strip = thumbsRef.current;
+    const thumb = strip?.children[imageIndex];
+    if (!strip || !thumb) return;
+    const a = strip.getBoundingClientRect();
+    const b = thumb.getBoundingClientRect();
+    strip.scrollBy({ left: b.left + b.width / 2 - (a.left + a.width / 2) });
+  }, [imageIndex, project.id]);
 
   const image = images[imageIndex];
 
@@ -169,7 +180,7 @@ export default function ProjectModal({ locale, projects, index, onClose, onNavig
           </div>
 
           {images.length > 1 && (
-            <div className="pm-thumbs" role="tablist" aria-label={t.shots}>
+            <div ref={thumbsRef} className="pm-thumbs" role="tablist" aria-label={t.shots}>
               {images.map((thumb, thumbIndex) => (
                 <button
                   key={thumb.src}
