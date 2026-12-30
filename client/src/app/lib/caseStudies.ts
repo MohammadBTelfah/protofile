@@ -8,6 +8,31 @@ type CaseStudy = {
 };
 
 export const caseStudies: Record<string, CaseStudy> = {
+  athar: {
+    stack: ["Next.js", "React.js", "TypeScript", "Tailwind CSS", "GSAP", "Lenis", "next-intl", "Zod", "SQLite"],
+    highlights: {
+      en: [
+        "Twelve perfumes in six painted rooms, with bottles and ingredients that move with the scroll, built with GSAP ScrollTrigger and Lenis.",
+        "A finder written as one sentence with three choices: for whom, when and what kind of scent. Each answer brings two perfumes.",
+        "A gift scene after ordering: a box opens, takes the bottles in and closes.",
+        "Order tracking by number, on a road that moves with the real time since the order.",
+        "Names, phone numbers and addresses are checked and then dropped. Only the order number, time, governorate, payment choice and items are saved.",
+        "The server checks every order again with Zod and accepts only known perfumes and quantities, so a price is never taken from the browser.",
+        "Content Security Policy with a new nonce for each page, a CSRF token, rate limits and parameterized SQLite queries.",
+        "Arabic first with a full right-to-left layout, English, and a still version for people who turn motion off.",
+      ],
+      ar: [
+        "اثنا عشر عطرًا في ست غرف ملوّنة، تتحرك فيها الزجاجات والمكوّنات مع التمرير، باستخدام GSAP ScrollTrigger وLenis.",
+        "أداة لاختيار العطر على شكل جملة فيها ثلاثة اختيارات: لمن، ومتى، وأي نوع من الروائح. وكل إجابة تعرض عطرين.",
+        "مشهد هدية بعد الطلب: علبة تنفتح، وتنزل فيها العطور، ثم تُغلق.",
+        "تتبّع الطلب برقمه، على مسار يتحرك حسب الوقت الفعلي منذ الطلب.",
+        "الاسم ورقم الهاتف والعنوان تُفحص ثم لا تُحفظ. يُحفظ فقط رقم الطلب ووقته والمحافظة وطريقة الدفع والعطور.",
+        "الخادم يفحص كل طلب من جديد بـ Zod، ولا يقبل إلا العطور والكميات المعروفة، فلا يُؤخذ أي سعر من المتصفح.",
+        "سياسة CSP برمز جديد لكل صفحة، ورمز CSRF، وحدود لعدد الطلبات، واستعلامات SQLite آمنة بمعاملات منفصلة.",
+        "العربية أولًا بتصميم كامل من اليمين لليسار، والإنجليزية، ونسخة ثابتة لمن يوقف الحركة.",
+      ],
+    },
+  },
   "nar-al-qira": {
     stack: ["React.js", "TypeScript", "Vite", "Tailwind CSS", "Zustand", "GSAP", "Lenis", "Node.js", "Express.js", "MongoDB", "Zod", "Resend"],
     highlights: {
